@@ -1,0 +1,51 @@
+{
+  "version": "v0",
+  "description": "Canonical terms shared by connectors, CRUD and the Spark matchmaking. Each term has a canonical name, a domain and lowercase synonyms.",
+  "terms": [
+    {"canonical": "Web Development", "domain": "Technology", "synonyms": ["web dev", "website development", "web design and development", "frontend development", "full stack development"]},
+    {"canonical": "Software Development", "domain": "Technology", "synonyms": ["software engineering", "application development", "programming", "custom software"]},
+    {"canonical": "Mobile App Development", "domain": "Technology", "synonyms": ["mobile development", "android development", "ios development", "app development"]},
+    {"canonical": "Python", "domain": "Technology", "synonyms": ["python programming", "python3"]},
+    {"canonical": "JavaScript", "domain": "Technology", "synonyms": ["js", "ecmascript", "node.js", "nodejs"]},
+    {"canonical": "React", "domain": "Technology", "synonyms": ["react.js", "reactjs"]},
+    {"canonical": "SQL", "domain": "Technology", "synonyms": ["mysql", "database queries", "relational databases"]},
+    {"canonical": "Java", "domain": "Technology", "synonyms": ["java programming", "javafx"]},
+    {"canonical": "Cloud Computing", "domain": "Technology", "synonyms": ["cloud services", "aws", "azure", "cloud infrastructure"]},
+    {"canonical": "Cybersecurity", "domain": "Technology", "synonyms": ["information security", "it security", "network security"]},
+    {"canonical": "DevOps", "domain": "Technology", "synonyms": ["ci/cd", "deployment automation", "site reliability"]},
+    {"canonical": "IT Support", "domain": "Technology", "synonyms": ["technical support", "helpdesk", "it consulting"]},
+
+    {"canonical": "Data Analysis", "domain": "Data", "synonyms": ["data analytics", "analytics", "business intelligence", "statistical analysis"]},
+    {"canonical": "Machine Learning", "domain": "Data", "synonyms": ["ml", "predictive modeling", "ai", "artificial intelligence"]},
+    {"canonical": "Data Visualization", "domain": "Data", "synonyms": ["dashboards", "data viz", "reporting dashboards"]},
+    {"canonical": "Big Data", "domain": "Data", "synonyms": ["spark", "data engineering", "large scale data processing"]},
+
+    {"canonical": "Digital Marketing", "domain": "Marketing", "synonyms": ["online marketing", "internet marketing", "web marketing", "e-marketing"]},
+    {"canonical": "SEO", "domain": "Marketing", "synonyms": ["search engine optimization", "search engine optimisation", "seo optimization"]},
+    {"canonical": "Advertising", "domain": "Marketing", "synonyms": ["online advertising", "ad campaigns", "google ads", "paid ads", "ppc"]},
+    {"canonical": "Social Media Management", "domain": "Marketing", "synonyms": ["social media marketing", "social media", "community management"]},
+    {"canonical": "Content Marketing", "domain": "Marketing", "synonyms": ["content creation", "copywriting", "blogging", "content writing"]},
+    {"canonical": "Email Marketing", "domain": "Marketing", "synonyms": ["newsletter marketing", "email campaigns"]},
+    {"canonical": "Market Research", "domain": "Marketing", "synonyms": ["market analysis", "customer research", "surveys"]},
+    {"canonical": "Branding", "domain": "Marketing", "synonyms": ["brand strategy", "brand identity", "brand design"]},
+    {"canonical": "Public Relations", "domain": "Marketing", "synonyms": ["pr", "media relations", "communications"]},
+
+    {"canonical": "Graphic Design", "domain": "Design", "synonyms": ["visual design", "graphic designer", "print design", "logo design"]},
+    {"canonical": "UX/UI Design", "domain": "Design", "synonyms": ["ux design", "ui design", "user experience design", "interface design", "ux/ui"]},
+    {"canonical": "Figma", "domain": "Design", "synonyms": ["figma design", "prototyping"]},
+    {"canonical": "Photoshop", "domain": "Design", "synonyms": ["adobe photoshop", "photo editing"]},
+    {"canonical": "Video Editing", "domain": "Design", "synonyms": ["video production", "video editor", "motion graphics"]},
+    {"canonical": "Photography", "domain": "Design", "synonyms": ["photo shooting", "product photography", "photographer"]},
+    {"canonical": "Illustration", "domain": "Design", "synonyms": ["digital illustration", "drawing", "illustrator"]},
+
+    {"canonical": "Accounting", "domain": "Business", "synonyms": ["bookkeeping", "tax accounting", "accountant"]},
+    {"canonical": "Legal Consulting", "domain": "Business", "synonyms": ["legal services", "legal advice", "contract law"]},
+    {"canonical": "Business Consulting", "domain": "Business", "synonyms": ["management consulting", "business strategy", "business advisory"]},
+    {"canonical": "Project Management", "domain": "Business", "synonyms": ["project manager", "agile management", "scrum"]},
+    {"canonical": "Translation", "domain": "Business", "synonyms": ["translation services", "localization", "translator"]},
+    {"canonical": "Human Resources", "domain": "Business", "synonyms": ["hr", "recruitment", "talent acquisition"]},
+    {"canonical": "Sales", "domain": "Business", "synonyms": ["sales management", "business development", "lead generation"]},
+    {"canonical": "Customer Support", "domain": "Business", "synonyms": ["customer service", "client support", "call center"]},
+    {"canonical": "Financial Planning", "domain": "Business", "synonyms": ["financial consulting", "budgeting", "investment advice"]}
+  ]
+}

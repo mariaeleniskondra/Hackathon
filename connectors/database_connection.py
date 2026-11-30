@@ -10,9 +10,15 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT_DIR / ".env")
 
 
-def get_connection():
+_FROM_ENV = object()
+
+
+def get_connection(database=_FROM_ENV):
     """Open a new MySQL connection. Autocommit is OFF: callers decide
-    where transactions start and end."""
+    where transactions start and end.
+
+    `database` defaults to DB_NAME from .env; pass None to connect to the
+    server without selecting a database (used by the tests)."""
     password = os.getenv("DB_PASSWORD")
     if password is None:
         raise RuntimeError(
@@ -23,7 +29,8 @@ def get_connection():
         port=int(os.getenv("DB_PORT", "3306")),
         user=os.getenv("DB_USER", "root"),
         password=password,
-        database=os.getenv("DB_NAME", "smart_helix"),
+        database=(os.getenv("DB_NAME", "smart_helix")
+                  if database is _FROM_ENV else database),
         charset="utf8mb4",
         autocommit=False,
     )

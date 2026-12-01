@@ -1,0 +1,21 @@
+FINAL SCALING BENCHMARK SUMMARY
+============================================================
+Total vectors: 10000
+Indexed vectors: 10000
+Dimensions: 128
+Number of queries: 5
+Top-K: 5
+Bucket length: 0.02
+Hash tables: 12
+Average Recall@5: 100.00%
+Minimum Recall@5: 100.00%
+Maximum Recall@5: 100.00%
+Average exact time: 0.627s
+Average LSH time: 0.428s
+Median exact time: 0.611s
+Median LSH time: 0.417s
+Average speedup: 1.465x
+Dataset generation time: 7.230s
+Index build time: 1.989s
+
+SCALING BENCHMARK COMPLETED SUCCESSFULLY!

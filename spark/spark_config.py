@@ -1,4 +1,3 @@
-
 import os
 import sys
 
@@ -12,10 +11,8 @@ SPARK_DIR = Path(__file__).resolve().parent
 def create_spark_session(app_name="SmartHelix"):
     """Creates the shared local Spark session."""
 
-    # Use the same Python environment for Spark workers
     os.environ["PYSPARK_PYTHON"] = sys.executable
 
-    # Make local Spark modules available to Python workers
     existing_path = os.environ.get("PYTHONPATH", "")
 
     python_paths = [
@@ -30,12 +27,24 @@ def create_spark_session(app_name="SmartHelix"):
         python_paths
     )
 
+    master = os.environ.get(
+        "SMARTHELIX_SPARK_MASTER", "local[2]"
+    )
+
+    driver_memory = os.environ.get(
+        "SMARTHELIX_SPARK_MEMORY", "2g"
+    )
+
+    shuffle_partitions = os.environ.get(
+        "SMARTHELIX_SPARK_PARTITIONS", "8"
+    )
+
     spark = (
         SparkSession.builder
         .appName(app_name)
-        .master("local[2]")
-        .config("spark.driver.memory", "2g")
-        .config("spark.sql.shuffle.partitions", "8")
+        .master(master)
+        .config("spark.driver.memory", driver_memory)
+        .config("spark.sql.shuffle.partitions", shuffle_partitions)
         .getOrCreate()
     )
 
@@ -55,7 +64,40 @@ if __name__ == "__main__":
         print("Python executable:", sys.executable)
         print("Spark modules directory:", SPARK_DIR)
 
+        print("\n===== SPARK CONFIGURATION =====")
+
+        print("Spark master:", spark.sparkContext.master)
+
+        print(
+            "Driver memory:",
+            spark.conf.get("spark.driver.memory")
+        )
+
+        print(
+            "Shuffle partitions:",
+            spark.conf.get("spark.sql.shuffle.partitions")
+        )
+
+        print(
+            "Default parallelism:",
+            spark.sparkContext.defaultParallelism
+        )
+
+        heap_bytes = (
+            spark.sparkContext._jvm.java.lang.Runtime
+            .getRuntime().maxMemory()
+        )
+
+        print(
+            f"Actual JVM heap limit: "
+            f"{heap_bytes / (1024 ** 3):.2f} GiB"
+        )
+
+        print("\n===== SPARK TEST =====")
+
         spark.range(5).show()
+
+        print("\nSPARK CONFIGURATION TEST PASSED!")
 
     finally:
         spark.stop()

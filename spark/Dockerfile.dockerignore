@@ -1,0 +1,7 @@
+**
+!spark/
+!spark/*.py
+!spark/requirements.txt
+!tests/
+!tests/fixtures/
+!tests/fixtures/**

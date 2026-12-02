@@ -1,0 +1,1283 @@
+[
+  {
+    "id": 1,
+    "external_id": "SME001",
+    "name": "Tech Solutions",
+    "type": "SME",
+    "description": "Software development company building web applications and APIs for small businesses",
+    "category": "Technology",
+    "location": "Patras",
+    "skills": [
+      "Python",
+      "React",
+      "SQL"
+    ],
+    "services": [
+      "Web Development",
+      "Software Development"
+    ],
+    "products": [],
+    "needs": [
+      "Digital Marketing"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME001",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 2,
+    "external_id": "SME002",
+    "name": "Software Experts",
+    "type": "SME",
+    "description": "Custom software development and web application solutions for retail and logistics",
+    "category": "Technology",
+    "location": "Athens",
+    "skills": [
+      "Python",
+      "JavaScript",
+      "React"
+    ],
+    "services": [
+      "Web Development",
+      "Software Development"
+    ],
+    "products": [],
+    "needs": [
+      "Graphic Design"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME002",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 3,
+    "external_id": "SME003",
+    "name": "CodeCraft Labs",
+    "type": "SME",
+    "description": "Web development studio delivering e-commerce sites and custom web applications",
+    "category": "Technology",
+    "location": "Thessaloniki",
+    "skills": [
+      "JavaScript",
+      "Node.js",
+      "React"
+    ],
+    "services": [
+      "Web Development",
+      "E-commerce Development"
+    ],
+    "products": [],
+    "needs": [
+      "Accounting"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME003",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 4,
+    "external_id": "FR001",
+    "name": "Nikos Dev",
+    "type": "Freelancer",
+    "description": "Freelance full-stack web developer working with React and Node.js",
+    "category": "Technology",
+    "location": "Patras",
+    "skills": [
+      "React",
+      "Node.js",
+      "JavaScript"
+    ],
+    "services": [
+      "Web Development"
+    ],
+    "products": [],
+    "needs": [
+      "Digital Marketing"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR001",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 5,
+    "external_id": "FR002",
+    "name": "Backend Builder",
+    "type": "Freelancer",
+    "description": "Freelance backend developer for REST APIs, databases and cloud deployment",
+    "category": "Technology",
+    "location": "Athens",
+    "skills": [
+      "Python",
+      "SQL",
+      "Cloud Computing"
+    ],
+    "services": [
+      "Software Development",
+      "Cloud Consulting"
+    ],
+    "products": [],
+    "needs": [],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR002",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 6,
+    "external_id": "YE003",
+    "name": "AppStart",
+    "type": "Young Entrepreneur",
+    "description": "Young startup building mobile and web applications for local businesses",
+    "category": "Technology",
+    "location": "Heraklion",
+    "skills": [
+      "Mobile Development",
+      "React",
+      "JavaScript"
+    ],
+    "services": [
+      "Mobile App Development",
+      "Web Development"
+    ],
+    "products": [],
+    "needs": [
+      "UX Design",
+      "Legal Advice"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/YE003",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 7,
+    "external_id": "SME004",
+    "name": "DataBridge",
+    "type": "SME",
+    "description": "Software company specializing in data engineering, SQL databases and analytics dashboards",
+    "category": "Technology",
+    "location": "Thessaloniki",
+    "skills": [
+      "Python",
+      "SQL",
+      "Data Analysis"
+    ],
+    "services": [
+      "Data Analytics",
+      "Software Development"
+    ],
+    "products": [],
+    "needs": [
+      "Digital Marketing"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME004",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 8,
+    "external_id": "FR004",
+    "name": "Cloud Maria",
+    "type": "Freelancer",
+    "description": "Freelance cloud engineer setting up hosting, cloud infrastructure and web deployments",
+    "category": "Technology",
+    "location": "Patras",
+    "skills": [
+      "Cloud Computing",
+      "Linux",
+      "Python"
+    ],
+    "services": [
+      "Cloud Consulting"
+    ],
+    "products": [],
+    "needs": [
+      "Accounting"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR004",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 9,
+    "external_id": "YE005",
+    "name": "ShopStack",
+    "type": "Young Entrepreneur",
+    "description": "Young team building e-commerce web shops for small producers",
+    "category": "Technology",
+    "location": "Ioannina",
+    "skills": [
+      "JavaScript",
+      "React",
+      "E-commerce"
+    ],
+    "services": [
+      "E-commerce Development",
+      "Web Development"
+    ],
+    "products": [],
+    "needs": [
+      "Photography",
+      "Digital Marketing"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/YE005",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 10,
+    "external_id": "FR006",
+    "name": "Marketing Studio",
+    "type": "Freelancer",
+    "description": "Digital marketing and online advertising services for small businesses",
+    "category": "Marketing",
+    "location": "Patras",
+    "skills": [
+      "SEO",
+      "Advertising"
+    ],
+    "services": [
+      "Digital Marketing"
+    ],
+    "products": [],
+    "needs": [
+      "Web Development"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR006",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 11,
+    "external_id": "SME005",
+    "name": "Growth Agency",
+    "type": "SME",
+    "description": "Digital marketing agency running social media campaigns, SEO and online advertising",
+    "category": "Marketing",
+    "location": "Athens",
+    "skills": [
+      "SEO",
+      "Social Media",
+      "Advertising"
+    ],
+    "services": [
+      "Digital Marketing",
+      "Social Media Management"
+    ],
+    "products": [],
+    "needs": [
+      "Web Development",
+      "Graphic Design"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME005",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 12,
+    "external_id": "FR007",
+    "name": "Eleni Social",
+    "type": "Freelancer",
+    "description": "Freelance social media manager creating content and campaigns for brands",
+    "category": "Marketing",
+    "location": "Thessaloniki",
+    "skills": [
+      "Social Media",
+      "Copywriting"
+    ],
+    "services": [
+      "Social Media Management",
+      "Content Writing"
+    ],
+    "products": [],
+    "needs": [
+      "Graphic Design"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR007",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 13,
+    "external_id": "YE008",
+    "name": "BuzzBoost",
+    "type": "Young Entrepreneur",
+    "description": "Young marketing startup offering SEO, digital marketing and influencer campaigns",
+    "category": "Marketing",
+    "location": "Athens",
+    "skills": [
+      "SEO",
+      "Social Media"
+    ],
+    "services": [
+      "Digital Marketing"
+    ],
+    "products": [],
+    "needs": [
+      "Data Analytics"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/YE008",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 14,
+    "external_id": "SME006",
+    "name": "AdVantage",
+    "type": "SME",
+    "description": "Advertising agency for online advertising, branding campaigns and digital marketing",
+    "category": "Marketing",
+    "location": "Patras",
+    "skills": [
+      "Advertising",
+      "Branding"
+    ],
+    "services": [
+      "Digital Marketing",
+      "Branding"
+    ],
+    "products": [],
+    "needs": [
+      "Photography"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME006",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 15,
+    "external_id": "FR009",
+    "name": "Copy & Co",
+    "type": "Freelancer",
+    "description": "Freelance copywriter writing website content, blogs and marketing copy",
+    "category": "Marketing",
+    "location": "Heraklion",
+    "skills": [
+      "Copywriting",
+      "SEO"
+    ],
+    "services": [
+      "Content Writing"
+    ],
+    "products": [],
+    "needs": [],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR009",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 16,
+    "external_id": "SME007",
+    "name": "MarketPulse",
+    "type": "SME",
+    "description": "Market research and digital marketing analytics for consumer brands",
+    "category": "Marketing",
+    "location": "Thessaloniki",
+    "skills": [
+      "Data Analysis",
+      "SEO"
+    ],
+    "services": [
+      "Market Research",
+      "Digital Marketing"
+    ],
+    "products": [],
+    "needs": [
+      "Software Development"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME007",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 17,
+    "external_id": "YE010",
+    "name": "LocalReach",
+    "type": "Young Entrepreneur",
+    "description": "Young entrepreneur helping local shops with social media and digital marketing",
+    "category": "Marketing",
+    "location": "Ioannina",
+    "skills": [
+      "Social Media",
+      "Advertising"
+    ],
+    "services": [
+      "Social Media Management",
+      "Digital Marketing"
+    ],
+    "products": [],
+    "needs": [
+      "Web Development"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/YE010",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 18,
+    "external_id": "FR011",
+    "name": "Pixel Design",
+    "type": "Freelancer",
+    "description": "Freelance UX and UI designer for web and mobile applications",
+    "category": "Design",
+    "location": "Athens",
+    "skills": [
+      "UX Design",
+      "UI Design",
+      "Figma"
+    ],
+    "services": [
+      "UX Design"
+    ],
+    "products": [],
+    "needs": [
+      "Web Development"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR011",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 19,
+    "external_id": "SME008",
+    "name": "Brand Factory",
+    "type": "SME",
+    "description": "Design studio for branding, logo design and graphic design",
+    "category": "Design",
+    "location": "Thessaloniki",
+    "skills": [
+      "Graphic Design",
+      "Branding",
+      "Illustration"
+    ],
+    "services": [
+      "Graphic Design",
+      "Branding"
+    ],
+    "products": [],
+    "needs": [
+      "Digital Marketing"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME008",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 20,
+    "external_id": "FR012",
+    "name": "Anna Graphics",
+    "type": "Freelancer",
+    "description": "Freelance graphic designer creating logos, packaging and print materials",
+    "category": "Design",
+    "location": "Patras",
+    "skills": [
+      "Graphic Design",
+      "Illustration"
+    ],
+    "services": [
+      "Graphic Design",
+      "Packaging Design"
+    ],
+    "products": [],
+    "needs": [
+      "Photography"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR012",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 21,
+    "external_id": "YE013",
+    "name": "Visionary UX",
+    "type": "Young Entrepreneur",
+    "description": "Young design startup offering UX research and UI design for startups",
+    "category": "Design",
+    "location": "Athens",
+    "skills": [
+      "UX Design",
+      "UI Design",
+      "User Research"
+    ],
+    "services": [
+      "UX Design"
+    ],
+    "products": [],
+    "needs": [
+      "Software Development"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/YE013",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 22,
+    "external_id": "FR014",
+    "name": "Lens Stories",
+    "type": "Freelancer",
+    "description": "Freelance photographer for product photography and brand visuals",
+    "category": "Design",
+    "location": "Heraklion",
+    "skills": [
+      "Photography",
+      "Photo Editing"
+    ],
+    "services": [
+      "Photography"
+    ],
+    "products": [],
+    "needs": [
+      "Digital Marketing"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR014",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 23,
+    "external_id": "SME009",
+    "name": "Studio Forma",
+    "type": "SME",
+    "description": "Graphic design and branding agency for packaging design and visual identity",
+    "category": "Design",
+    "location": "Patras",
+    "skills": [
+      "Graphic Design",
+      "Branding"
+    ],
+    "services": [
+      "Graphic Design",
+      "Branding",
+      "Packaging Design"
+    ],
+    "products": [],
+    "needs": [
+      "Web Development"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME009",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 24,
+    "external_id": "FR015",
+    "name": "Motion Kostas",
+    "type": "Freelancer",
+    "description": "Freelance motion designer making animations and video for brands",
+    "category": "Design",
+    "location": "Ioannina",
+    "skills": [
+      "Video Editing",
+      "Animation"
+    ],
+    "services": [
+      "Video Production"
+    ],
+    "products": [],
+    "needs": [],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR015",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 25,
+    "external_id": "YE016",
+    "name": "PackLab",
+    "type": "Young Entrepreneur",
+    "description": "Young entrepreneur designing sustainable packaging for food producers",
+    "category": "Design",
+    "location": "Thessaloniki",
+    "skills": [
+      "Packaging Design",
+      "Graphic Design"
+    ],
+    "services": [
+      "Packaging Design"
+    ],
+    "products": [],
+    "needs": [
+      "E-commerce Development"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/YE016",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 26,
+    "external_id": "SME010",
+    "name": "Agro Farm",
+    "type": "SME",
+    "description": "Organic farm producing olive oil and fresh vegetables",
+    "category": "Agriculture",
+    "location": "Patras",
+    "skills": [
+      "Organic Farming"
+    ],
+    "services": [],
+    "products": [
+      "Olive Oil",
+      "Vegetables"
+    ],
+    "needs": [
+      "E-commerce Development",
+      "Packaging Design"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME010",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 27,
+    "external_id": "SME011",
+    "name": "Olive Grove Co",
+    "type": "SME",
+    "description": "Family olive oil producer exporting organic extra virgin olive oil",
+    "category": "Agriculture",
+    "location": "Heraklion",
+    "skills": [
+      "Organic Farming",
+      "Export"
+    ],
+    "services": [],
+    "products": [
+      "Olive Oil"
+    ],
+    "needs": [
+      "Digital Marketing",
+      "Packaging Design"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME011",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 28,
+    "external_id": "YE017",
+    "name": "Honey Hills",
+    "type": "Young Entrepreneur",
+    "description": "Young beekeeper producing organic honey and bee products",
+    "category": "Agriculture",
+    "location": "Ioannina",
+    "skills": [
+      "Beekeeping",
+      "Organic Farming"
+    ],
+    "services": [],
+    "products": [
+      "Honey"
+    ],
+    "needs": [
+      "Branding",
+      "E-commerce Development"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/YE017",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 29,
+    "external_id": "SME012",
+    "name": "Feta Dairy",
+    "type": "SME",
+    "description": "Dairy producer of traditional feta cheese and yogurt",
+    "category": "Food",
+    "location": "Ioannina",
+    "skills": [
+      "Food Production",
+      "Quality Control"
+    ],
+    "services": [],
+    "products": [
+      "Cheese",
+      "Yogurt"
+    ],
+    "needs": [
+      "Logistics",
+      "Digital Marketing"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME012",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 30,
+    "external_id": "SME013",
+    "name": "Greek Pantry",
+    "type": "SME",
+    "description": "Food company packaging and selling traditional Greek products, olive oil and honey",
+    "category": "Food",
+    "location": "Athens",
+    "skills": [
+      "Food Production",
+      "Export"
+    ],
+    "services": [
+      "Food Distribution"
+    ],
+    "products": [
+      "Olive Oil",
+      "Honey"
+    ],
+    "needs": [
+      "Photography",
+      "Web Development"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME013",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 31,
+    "external_id": "YE018",
+    "name": "Green Sprouts",
+    "type": "Young Entrepreneur",
+    "description": "Young entrepreneur growing microgreens and organic vegetables with hydroponics",
+    "category": "Agriculture",
+    "location": "Patras",
+    "skills": [
+      "Hydroponics",
+      "Organic Farming"
+    ],
+    "services": [],
+    "products": [
+      "Vegetables"
+    ],
+    "needs": [
+      "Logistics"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/YE018",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 32,
+    "external_id": "SME014",
+    "name": "Vineyard Kalamata",
+    "type": "SME",
+    "description": "Winery and vineyard producing organic wine and olive oil",
+    "category": "Agriculture",
+    "location": "Kalamata",
+    "skills": [
+      "Wine Making",
+      "Organic Farming"
+    ],
+    "services": [],
+    "products": [
+      "Wine",
+      "Olive Oil"
+    ],
+    "needs": [
+      "Branding",
+      "Digital Marketing"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME014",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 33,
+    "external_id": "SME015",
+    "name": "FastFreight",
+    "type": "SME",
+    "description": "Logistics company offering refrigerated transport and food distribution",
+    "category": "Logistics",
+    "location": "Thessaloniki",
+    "skills": [
+      "Supply Chain",
+      "Transport"
+    ],
+    "services": [
+      "Logistics",
+      "Food Distribution"
+    ],
+    "products": [],
+    "needs": [
+      "Software Development"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME015",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 34,
+    "external_id": "SME016",
+    "name": "Numbers Ltd",
+    "type": "SME",
+    "description": "Accounting firm offering bookkeeping, tax returns and payroll for small businesses",
+    "category": "Finance",
+    "location": "Athens",
+    "skills": [
+      "Accounting",
+      "Taxation"
+    ],
+    "services": [
+      "Accounting",
+      "Tax Consulting"
+    ],
+    "products": [],
+    "needs": [
+      "Web Development"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME016",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 35,
+    "external_id": "FR019",
+    "name": "Sofia Accounts",
+    "type": "Freelancer",
+    "description": "Freelance accountant handling bookkeeping and tax for freelancers",
+    "category": "Finance",
+    "location": "Patras",
+    "skills": [
+      "Accounting",
+      "Taxation"
+    ],
+    "services": [
+      "Accounting",
+      "Tax Consulting"
+    ],
+    "products": [],
+    "needs": [
+      "Digital Marketing"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR019",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 36,
+    "external_id": "SME017",
+    "name": "LexPartners",
+    "type": "SME",
+    "description": "Law firm providing legal advice on contracts, GDPR and company formation",
+    "category": "Legal",
+    "location": "Thessaloniki",
+    "skills": [
+      "Contract Law",
+      "GDPR"
+    ],
+    "services": [
+      "Legal Advice"
+    ],
+    "products": [],
+    "needs": [
+      "Web Development"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME017",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 37,
+    "external_id": "YE020",
+    "name": "StartRight",
+    "type": "Young Entrepreneur",
+    "description": "Young consultant helping startups with business plans, funding and company formation",
+    "category": "Consulting",
+    "location": "Athens",
+    "skills": [
+      "Business Planning",
+      "Fundraising"
+    ],
+    "services": [
+      "Business Consulting"
+    ],
+    "products": [],
+    "needs": [
+      "Accounting",
+      "Legal Advice"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/YE020",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 38,
+    "external_id": "FR021",
+    "name": "Taxwise",
+    "type": "Freelancer",
+    "description": "Freelance tax advisor for small businesses and young entrepreneurs",
+    "category": "Finance",
+    "location": "Heraklion",
+    "skills": [
+      "Taxation",
+      "Accounting"
+    ],
+    "services": [
+      "Tax Consulting"
+    ],
+    "products": [],
+    "needs": [
+      "Graphic Design"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR021",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 39,
+    "external_id": "SME018",
+    "name": "Bizz Advisors",
+    "type": "SME",
+    "description": "Business consulting firm for strategy, funding applications and business planning",
+    "category": "Consulting",
+    "location": "Patras",
+    "skills": [
+      "Business Planning",
+      "Fundraising"
+    ],
+    "services": [
+      "Business Consulting"
+    ],
+    "products": [],
+    "needs": [
+      "Data Analytics"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME018",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 40,
+    "external_id": "FR022",
+    "name": "GDPR Guard",
+    "type": "Freelancer",
+    "description": "Freelance legal advisor on GDPR compliance and data protection",
+    "category": "Legal",
+    "location": "Athens",
+    "skills": [
+      "GDPR",
+      "Contract Law"
+    ],
+    "services": [
+      "Legal Advice"
+    ],
+    "products": [],
+    "needs": [
+      "Software Development"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR022",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 41,
+    "external_id": "SME019",
+    "name": "HR Plus",
+    "type": "SME",
+    "description": "Human resources consulting, recruitment and payroll services",
+    "category": "Consulting",
+    "location": "Ioannina",
+    "skills": [
+      "Recruitment",
+      "Payroll"
+    ],
+    "services": [
+      "HR Consulting"
+    ],
+    "products": [],
+    "needs": [
+      "Accounting"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME019",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 42,
+    "external_id": "SME020",
+    "name": "Blue Sea Hotel",
+    "type": "SME",
+    "description": "Boutique hotel by the sea offering rooms and guided tours",
+    "category": "Tourism",
+    "location": "Heraklion",
+    "skills": [
+      "Hospitality"
+    ],
+    "services": [
+      "Accommodation",
+      "Tours"
+    ],
+    "products": [],
+    "needs": [
+      "Web Development",
+      "Photography"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME020",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 43,
+    "external_id": "YE023",
+    "name": "Island Tours",
+    "type": "Young Entrepreneur",
+    "description": "Young entrepreneur organizing guided tours and travel experiences",
+    "category": "Tourism",
+    "location": "Kalamata",
+    "skills": [
+      "Tour Guiding",
+      "Hospitality"
+    ],
+    "services": [
+      "Tours"
+    ],
+    "products": [],
+    "needs": [
+      "Digital Marketing"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/YE023",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 44,
+    "external_id": "SME021",
+    "name": "EcoBuild",
+    "type": "SME",
+    "description": "Construction company for energy efficient renovations and solar installations",
+    "category": "Construction",
+    "location": "Athens",
+    "skills": [
+      "Renewable Energy",
+      "Construction"
+    ],
+    "services": [
+      "Renovation",
+      "Solar Installation"
+    ],
+    "products": [],
+    "needs": [
+      "Legal Advice"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME021",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 45,
+    "external_id": "FR024",
+    "name": "Translate It",
+    "type": "Freelancer",
+    "description": "Freelance translator for English, German and Greek business documents",
+    "category": "Language Services",
+    "location": "Thessaloniki",
+    "skills": [
+      "Translation",
+      "Proofreading"
+    ],
+    "services": [
+      "Translation"
+    ],
+    "products": [],
+    "needs": [],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR024",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 46,
+    "external_id": "FR025",
+    "name": "Quiet Freelancer",
+    "type": "Freelancer",
+    "description": "",
+    "category": "Technology",
+    "location": "Patras",
+    "skills": [
+      "Python"
+    ],
+    "services": [],
+    "products": [],
+    "needs": [
+      "Web Development"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR025",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 47,
+    "external_id": "SME022",
+    "name": "XYZ",
+    "type": "SME",
+    "description": "Shop",
+    "category": "Other",
+    "location": "Athens",
+    "skills": [],
+    "services": [],
+    "products": [],
+    "needs": [],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME022",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 48,
+    "external_id": "YE026",
+    "name": "Fit Life",
+    "type": "Young Entrepreneur",
+    "description": "Young entrepreneur running personal training and nutrition coaching",
+    "category": "Health",
+    "location": "Patras",
+    "skills": [
+      "Fitness",
+      "Nutrition"
+    ],
+    "services": [
+      "Personal Training"
+    ],
+    "products": [],
+    "needs": [
+      "Web Development",
+      "Social Media Management"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/YE026",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 49,
+    "external_id": "FR027",
+    "name": "Event Spark",
+    "type": "Freelancer",
+    "description": "Freelance event planner organizing conferences, weddings and corporate events",
+    "category": "Events",
+    "location": "Kalamata",
+    "skills": [
+      "Event Planning"
+    ],
+    "services": [
+      "Event Management"
+    ],
+    "products": [],
+    "needs": [
+      "Photography",
+      "Graphic Design"
+    ],
+    "source_id": 2,
+    "source": "Platform B",
+    "source_url": "https://platform-b.example",
+    "profile_url": "https://platform-b.example/profile/FR027",
+    "updated_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": 50,
+    "external_id": "SME023",
+    "name": "Print House",
+    "type": "SME",
+    "description": "Printing company for packaging, labels and marketing materials",
+    "category": "Printing",
+    "location": "Ioannina",
+    "skills": [
+      "Printing"
+    ],
+    "services": [
+      "Printing"
+    ],
+    "products": [],
+    "needs": [
+      "Graphic Design"
+    ],
+    "source_id": 1,
+    "source": "Platform A",
+    "source_url": "https://platform-a.example",
+    "profile_url": "https://platform-a.example/profile/SME023",
+    "updated_at": "2026-11-26T10:00:00Z"
+  }
+]

@@ -1,0 +1,745 @@
+[
+  {
+    "company_id": "SME001",
+    "company_name": "Cosmos Labs",
+    "industry": "Business Services",
+    "expertise": [
+      "translation services"
+    ],
+    "offered_services": [
+      "Translation"
+    ],
+    "required_services": [
+      "information security"
+    ],
+    "city": "Larissa",
+    "about": "Cosmos Labs offers Translation to growing companies in Larissa.",
+    "last_modified": "2026-10-29T22:59:00Z"
+  },
+  {
+    "company_id": "SME002",
+    "company_name": "Argo Labs",
+    "industry": "Technology",
+    "expertise": [
+      "React",
+      "Python",
+      "SQL"
+    ],
+    "offered_services": [
+      "Software Development",
+      "Cloud Computing"
+    ],
+    "required_services": [
+      "UX/UI Design",
+      "Public Relations"
+    ],
+    "city": "Patras",
+    "about": "Argo Labs builds Software Development and Cloud Computing for small businesses in Patras.",
+    "last_modified": "2026-11-01T20:38:00Z"
+  },
+  {
+    "company_id": "SME003",
+    "company_name": "Zenith Labs",
+    "industry": "Technology",
+    "expertise": [
+      "React",
+      "JavaScript",
+      "Java"
+    ],
+    "offered_services": [
+      "IT Support",
+      "DevOps"
+    ],
+    "required_services": [
+      "SEO"
+    ],
+    "city": "Ioannina",
+    "about": "Zenith Labs builds IT Support and DevOps for small businesses in Ioannina.",
+    "last_modified": "2026-11-11T20:36:00Z"
+  },
+  {
+    "company_id": "SME004",
+    "company_name": "Argo Solutions",
+    "industry": "Business Services",
+    "expertise": [
+      "Project Management"
+    ],
+    "offered_services": [
+      "Business Consulting",
+      "Project Management",
+      "Legal Consulting"
+    ],
+    "required_services": [
+      "SEO",
+      "Machine Learning"
+    ],
+    "city": "Athens",
+    "about": "Argo Solutions offers Business Consulting and Project Management to growing companies in Athens.",
+    "last_modified": "2026-11-23T13:35:00Z"
+  },
+  {
+    "company_id": "SME005",
+    "company_name": "Meta Hub",
+    "industry": "Marketing",
+    "expertise": [
+      "Branding"
+    ],
+    "offered_services": [
+      "brand strategy",
+      "Advertising",
+      "pr"
+    ],
+    "required_services": [
+      "UX/UI Design"
+    ],
+    "city": "Heraklion",
+    "about": "Meta Hub runs Branding and Advertising campaigns for local brands in Heraklion.",
+    "last_modified": "2026-11-02T16:52:00Z"
+  },
+  {
+    "company_id": "SME006",
+    "company_name": "Nova Labs",
+    "industry": "Marketing",
+    "expertise": [
+      "Social Media Management"
+    ],
+    "offered_services": [
+      "search engine optimisation",
+      "market analysis",
+      "Social Media Management"
+    ],
+    "required_services": [
+      "UX/UI Design",
+      "Big Data"
+    ],
+    "city": "Volos",
+    "about": "Nova Labs runs SEO and Market Research campaigns for local brands in Volos.",
+    "last_modified": "2026-10-22T15:11:00Z"
+  },
+  {
+    "company_id": "SME007",
+    "company_name": "Delta Digital",
+    "industry": "Technology",
+    "expertise": [
+      "React"
+    ],
+    "offered_services": [
+      "it security"
+    ],
+    "required_services": [
+      "Content Marketing"
+    ],
+    "city": "Ioannina",
+    "about": "Delta Digital builds Cybersecurity for small businesses in Ioannina.",
+    "last_modified": "2026-10-23T23:22:00Z"
+  },
+  {
+    "company_id": "SME008",
+    "company_name": "Cosmos Studio",
+    "industry": "Design",
+    "expertise": [
+      "prototyping"
+    ],
+    "offered_services": [
+      "Graphic Design"
+    ],
+    "required_services": [
+      "Public Relations"
+    ],
+    "city": "Athens",
+    "about": "Cosmos Studio delivers Graphic Design for startups and shops in Athens.",
+    "last_modified": "2026-10-14T08:25:00Z"
+  },
+  {
+    "company_id": "SME009",
+    "company_name": "Kratos Digital",
+    "industry": "Data & Analytics",
+    "expertise": [
+      "ml"
+    ],
+    "offered_services": [
+      "Data Visualization",
+      "Machine Learning",
+      "Big Data"
+    ],
+    "required_services": [
+      "aws",
+      "Financial Planning"
+    ],
+    "city": "Athens",
+    "about": "Kratos Digital helps companies in Athens with Data Visualization and Machine Learning and decision support.",
+    "last_modified": "2026-10-19T17:00:00Z"
+  },
+  {
+    "company_id": "SME010",
+    "company_name": "Meta Partners",
+    "industry": "Marketing",
+    "expertise": [
+      "Public Relations"
+    ],
+    "offered_services": [
+      "Public Relations"
+    ],
+    "required_services": [
+      "Graphic Design",
+      "data analytics"
+    ],
+    "city": "Patras",
+    "about": "Meta Partners runs Public Relations campaigns for local brands in Patras.",
+    "last_modified": "2026-11-19T02:33:00Z"
+  },
+  {
+    "company_id": "SME011",
+    "company_name": "Atlas Group",
+    "industry": "Business Services",
+    "expertise": [
+      "Human Resources"
+    ],
+    "offered_services": [
+      "talent acquisition",
+      "contract law"
+    ],
+    "required_services": [
+      "IT Support"
+    ],
+    "city": "Athens",
+    "about": "Atlas Group offers Human Resources and Legal Consulting to growing companies in Athens.",
+    "last_modified": "2026-11-08T09:45:00Z"
+  },
+  {
+    "company_id": "SME012",
+    "company_name": "Lumen Solutions",
+    "industry": "Business Services",
+    "expertise": [
+      "Project Management"
+    ],
+    "offered_services": [
+      "Project Management"
+    ],
+    "required_services": [
+      "Public Relations",
+      "Big Data"
+    ],
+    "city": "Athens",
+    "about": "Lumen Solutions offers Project Management to growing companies in Athens.",
+    "last_modified": "2026-11-01T23:36:00Z"
+  },
+  {
+    "company_id": "SME013",
+    "company_name": "Cosmos Solutions",
+    "industry": "Technology",
+    "expertise": [
+      "React"
+    ],
+    "offered_services": [
+      "DevOps",
+      "Cloud Computing",
+      "software engineering"
+    ],
+    "required_services": [
+      "SEO"
+    ],
+    "city": "Volos",
+    "about": "Cosmos Solutions builds DevOps and Cloud Computing for small businesses in Volos.",
+    "last_modified": "2026-11-05T22:57:00Z"
+  },
+  {
+    "company_id": "SME014",
+    "company_name": "Ionian Labs",
+    "industry": "Business Services",
+    "expertise": [
+      "Legal Consulting"
+    ],
+    "offered_services": [
+      "Legal Consulting",
+      "Project Management",
+      "Customer Support"
+    ],
+    "required_services": [
+      "Data Visualization"
+    ],
+    "city": "Heraklion",
+    "about": "Ionian Labs offers Legal Consulting and Project Management to growing companies in Heraklion.",
+    "last_modified": "2026-10-14T05:24:00Z"
+  },
+  {
+    "company_id": "SME015",
+    "company_name": "Kratos Labs",
+    "industry": "Marketing",
+    "expertise": [
+      "Content Marketing"
+    ],
+    "offered_services": [
+      "Content Marketing"
+    ],
+    "required_services": [
+      "Mobile App Development",
+      "Web Development"
+    ],
+    "city": "Patras",
+    "about": "Kratos Labs runs Content Marketing campaigns for local brands in Patras.",
+    "last_modified": "2026-10-22T17:28:00Z"
+  },
+  {
+    "company_id": "SME016",
+    "company_name": "Orion Labs",
+    "industry": "Design",
+    "expertise": [
+      "Photoshop",
+      "Figma"
+    ],
+    "offered_services": [
+      "UX/UI Design",
+      "Photography"
+    ],
+    "required_services": [
+      "Cloud Computing",
+      "Branding"
+    ],
+    "city": "Volos",
+    "about": "Orion Labs delivers UX/UI Design and Photography for startups and shops in Volos.",
+    "last_modified": "2026-10-21T19:43:00Z"
+  },
+  {
+    "company_id": "SME017",
+    "company_name": "Atlas Systems",
+    "industry": "Design",
+    "expertise": [
+      "Photoshop",
+      "figma design"
+    ],
+    "offered_services": [
+      "Graphic Design"
+    ],
+    "required_services": [
+      "Web Development"
+    ],
+    "city": "Athens",
+    "about": "Atlas Systems delivers Graphic Design for startups and shops in Athens.",
+    "last_modified": "2026-10-28T06:15:00Z"
+  },
+  {
+    "company_id": "SME018",
+    "company_name": "Aegean Works",
+    "industry": "Data & Analytics",
+    "expertise": [
+      "artificial intelligence"
+    ],
+    "offered_services": [
+      "Data Analysis",
+      "Machine Learning",
+      "Big Data"
+    ],
+    "required_services": [
+      "Software Development"
+    ],
+    "city": "Athens",
+    "about": "Aegean Works helps companies in Athens with Data Analysis and Machine Learning and decision support.",
+    "last_modified": "not a date"
+  },
+  {
+    "company_id": "SME019",
+    "company_name": "Olympus Studio",
+    "industry": "Data & Analytics",
+    "expertise": [
+      "Big Data"
+    ],
+    "offered_services": [
+      "Big Data"
+    ],
+    "required_services": [
+      "Project Management"
+    ],
+    "city": "Ioannina",
+    "about": "Olympus Studio helps companies in Ioannina with Big Data and decision support.",
+    "last_modified": "2026-10-12T20:36:00Z"
+  },
+  {
+    "company_id": "SME020",
+    "company_name": null,
+    "industry": "Marketing",
+    "expertise": [
+      "Content Marketing"
+    ],
+    "offered_services": [
+      "Content Marketing",
+      "Social Media Management"
+    ],
+    "required_services": [
+      "IT Support"
+    ],
+    "city": "Ioannina",
+    "about": "Olympus Labs runs Content Marketing and Social Media Management campaigns for local brands in Ioannina.",
+    "last_modified": "2026-11-08T12:19:00Z"
+  },
+  {
+    "company_id": "SME021",
+    "company_name": "Pixel Works",
+    "industry": "Business Services",
+    "expertise": [
+      "Translation"
+    ],
+    "offered_services": [
+      "Translation"
+    ],
+    "required_services": [
+      "Software Development",
+      "Cloud Computing"
+    ],
+    "city": "Heraklion",
+    "about": "Pixel Works offers Translation to growing companies in Heraklion.",
+    "last_modified": "2026-10-18T07:53:00Z"
+  },
+  {
+    "company_id": "SME022",
+    "company_name": "Orion Systems",
+    "industry": "Business Services",
+    "expertise": [
+      "Project Management"
+    ],
+    "offered_services": [
+      "Financial Planning",
+      "Project Management",
+      "business advisory"
+    ],
+    "required_services": [
+      "Social Media Management"
+    ],
+    "city": "Larissa",
+    "about": "Orion Systems offers Financial Planning and Project Management to growing companies in Larissa.",
+    "last_modified": "2026-11-06T02:34:00Z"
+  },
+  {
+    "company_id": "SME023",
+    "company_name": "Ionian Works",
+    "industry": "Data & Analytics",
+    "expertise": [
+      "Machine Learning"
+    ],
+    "offered_services": [
+      "Data Visualization",
+      "Machine Learning",
+      "Data Analysis"
+    ],
+    "required_services": [
+      "technical support",
+      "Financial Planning"
+    ],
+    "city": "Heraklion",
+    "about": "Ionian Works helps companies in Heraklion with Data Visualization and Machine Learning and decision support.",
+    "last_modified": "2026-10-28T09:17:00Z"
+  },
+  {
+    "company_id": "SME024",
+    "company_name": "Nimbus Hub",
+    "industry": "Technology",
+    "expertise": [
+      "React",
+      "JavaScript",
+      "Python"
+    ],
+    "offered_services": [
+      "Web Development",
+      "Software Development"
+    ],
+    "required_services": [],
+    "city": "Ioannina",
+    "about": "Nimbus Hub builds Web Development and Software Development for small businesses in Ioannina.",
+    "last_modified": "2026-11-21T09:34:00Z"
+  },
+  {
+    "company_id": "SME025",
+    "company_name": "Vertex Labs",
+    "industry": "Data & Analytics",
+    "expertise": [
+      "Data Analysis"
+    ],
+    "offered_services": [
+      "Data Analysis",
+      "Big Data",
+      "Machine Learning"
+    ],
+    "required_services": [
+      "Customer Support"
+    ],
+    "city": "Heraklion",
+    "about": "Vertex Labs helps companies in Heraklion with Data Analysis and Big Data and decision support.",
+    "last_modified": "2026-11-17T09:18:00Z"
+  },
+  {
+    "company_id": "",
+    "company_name": "Olympus Digital",
+    "industry": "Technology",
+    "expertise": [
+      "JavaScript",
+      "SQL"
+    ],
+    "offered_services": [
+      "IT Support",
+      "Cybersecurity"
+    ],
+    "required_services": [
+      "Public Relations",
+      "brand strategy"
+    ],
+    "city": "Heraklion",
+    "about": "Olympus Digital builds IT Support and Cybersecurity for small businesses in Heraklion.",
+    "last_modified": "2026-10-16T16:43:00Z"
+  },
+  {
+    "company_id": "SME027",
+    "company_name": "Cosmos Consulting",
+    "industry": "Data & Analytics",
+    "expertise": [
+      "Machine Learning"
+    ],
+    "offered_services": [
+      "Machine Learning",
+      "Data Visualization"
+    ],
+    "required_services": [
+      "Sales"
+    ],
+    "city": "Heraklion",
+    "about": "Cosmos Consulting helps companies in Heraklion with Machine Learning and Data Visualization and decision support.",
+    "last_modified": "2026-11-22T17:07:00Z"
+  },
+  {
+    "company_id": "SME028",
+    "company_name": "Nimbus Partners",
+    "industry": "Technology",
+    "expertise": [
+      "React",
+      "SQL"
+    ],
+    "offered_services": [
+      "Cloud Computing",
+      "Web Development"
+    ],
+    "required_services": [
+      "Project Management",
+      "Human Resources"
+    ],
+    "city": "Thessaloniki",
+    "about": "Nimbus Partners builds Cloud Computing and Web Development for small businesses in Thessaloniki.",
+    "last_modified": "2026-10-29T08:59:00Z"
+  },
+  {
+    "company_id": "SME029",
+    "company_name": "Olympus Group",
+    "industry": "Technology",
+    "expertise": [
+      "Python",
+      "Java",
+      "React"
+    ],
+    "offered_services": [
+      "Web Development",
+      "Cloud Computing",
+      "Cybersecurity"
+    ],
+    "required_services": [
+      "Content Marketing",
+      "Accounting"
+    ],
+    "city": "Thessaloniki",
+    "about": "Olympus Group builds Web Development and Cloud Computing for small businesses in Thessaloniki.",
+    "last_modified": "2026-11-12T09:40:00Z"
+  },
+  {
+    "company_id": "SME030",
+    "company_name": "Nova Hub",
+    "industry": "Business Services",
+    "expertise": [
+      "Project Management"
+    ],
+    "offered_services": [
+      "Project Management",
+      "Legal Consulting"
+    ],
+    "required_services": [
+      "Digital Marketing"
+    ],
+    "city": "Athens",
+    "about": "Nova Hub offers Project Management and Legal Consulting to growing companies in Athens.",
+    "last_modified": "2026-11-10T19:30:00Z"
+  },
+  {
+    "company_id": "SME031",
+    "company_name": "Zenith Hub",
+    "industry": "Design",
+    "expertise": [
+      "figma design",
+      "photo editing"
+    ],
+    "offered_services": [
+      "Illustration"
+    ],
+    "required_services": [],
+    "city": "Volos",
+    "about": "Zenith Hub delivers Illustration for startups and shops in Volos.",
+    "last_modified": "2026-11-01T11:15:00Z"
+  },
+  {
+    "company_id": "SME032",
+    "company_name": "Meta Consulting",
+    "industry": "Technology",
+    "expertise": [
+      "Python",
+      "React",
+      "mysql"
+    ],
+    "offered_services": [
+      "IT Support"
+    ],
+    "required_services": [
+      "Customer Support",
+      "Video Editing"
+    ],
+    "city": "Patras",
+    "about": "Meta Consulting builds IT Support for small businesses in Patras.",
+    "last_modified": "2026-10-29T12:20:00Z"
+  },
+  {
+    "company_id": "SME033",
+    "company_name": "Terra Partners",
+    "industry": "Technology",
+    "expertise": "Java; React; JavaScript",
+    "offered_services": "Cloud Computing; IT Support",
+    "required_services": "Advertising",
+    "city": "Ioannina",
+    "about": "Terra Partners builds Cloud Computing and IT Support for small businesses in Ioannina.",
+    "last_modified": "2026-10-27T05:21:00Z"
+  },
+  {
+    "company_id": "SME034",
+    "company_name": "Nimbus Digital",
+    "industry": "Design",
+    "expertise": [
+      "Figma",
+      "Photoshop"
+    ],
+    "offered_services": [
+      "Video Editing",
+      "digital illustration"
+    ],
+    "required_services": [
+      "Digital Marketing"
+    ],
+    "city": "Ioannina",
+    "about": "Nimbus Digital delivers Video Editing and Illustration for startups and shops in Ioannina.",
+    "last_modified": "2026-11-10T01:30:00Z"
+  },
+  {
+    "company_id": "SME035",
+    "company_name": "Olympus Systems",
+    "industry": "Data & Analytics",
+    "expertise": [
+      "ml"
+    ],
+    "offered_services": [
+      "Data Visualization",
+      "Machine Learning"
+    ],
+    "required_services": [
+      "Project Management",
+      "site reliability"
+    ],
+    "city": "Thessaloniki",
+    "about": "Olympus Systems helps companies in Thessaloniki with Data Visualization and Machine Learning and decision support.",
+    "last_modified": "2026-11-11T20:14:00Z"
+  },
+  {
+    "company_id": "SME036",
+    "company_name": "Delta Systems",
+    "industry": "Marketing",
+    "expertise": [
+      "Public Relations"
+    ],
+    "offered_services": [
+      "Public Relations",
+      "Content Marketing"
+    ],
+    "required_services": [
+      "Video Editing"
+    ],
+    "city": "Patras",
+    "about": "Delta Systems runs Public Relations and Content Marketing campaigns for local brands in Patras.",
+    "last_modified": "2026-10-11T06:52:00Z"
+  },
+  {
+    "company_id": "SME037",
+    "company_name": "Delta Solutions",
+    "industry": "Data & Analytics",
+    "expertise": [
+      "data viz"
+    ],
+    "offered_services": [
+      "large scale data processing",
+      "Data Analysis",
+      "reporting dashboards"
+    ],
+    "required_services": [
+      "Financial Planning",
+      "bookkeeping"
+    ],
+    "city": "Thessaloniki",
+    "about": "Delta Solutions helps companies in Thessaloniki with Big Data and Data Analysis and decision support.",
+    "last_modified": "2026-10-26T20:08:00Z"
+  },
+  {
+    "company_id": "SME038",
+    "company_name": "Kratos Group",
+    "industry": "Business Services",
+    "expertise": [
+      "Financial Planning"
+    ],
+    "offered_services": [
+      "Sales",
+      "Project Management",
+      "Financial Planning"
+    ],
+    "required_services": [
+      "Branding",
+      "Big Data"
+    ],
+    "city": "Thessaloniki",
+    "about": "Kratos Group offers Sales and Project Management to growing companies in Thessaloniki.",
+    "last_modified": "2026-10-20T04:57:00Z"
+  },
+  {
+    "company_id": "SME039",
+    "company_name": "Ionian Consulting",
+    "industry": "Data & Analytics",
+    "expertise": [
+      "Machine Learning"
+    ],
+    "offered_services": [
+      "Machine Learning"
+    ],
+    "required_services": [
+      "Web Development"
+    ],
+    "city": "Thessaloniki",
+    "about": "Ionian Consulting helps companies in Thessaloniki with Machine Learning and decision support.",
+    "last_modified": "2026-11-23T16:42:00Z"
+  },
+  {
+    "company_id": "SME040",
+    "company_name": "Atlas Labs",
+    "industry": "Data & Analytics",
+    "expertise": [
+      "Machine Learning"
+    ],
+    "offered_services": [
+      "Machine Learning",
+      "Big Data"
+    ],
+    "required_services": [
+      "network security"
+    ],
+    "city": "Patras",
+    "about": "Atlas Labs helps companies in Patras with Machine Learning and Big Data and decision support.",
+    "last_modified": "2026-11-15T14:22:00Z"
+  }
+]

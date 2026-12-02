@@ -9,18 +9,80 @@
  4. matched_skills = οι όροι που ο partner προσφέρει και το προφίλ χρειάζεται (forward)·
     match_reason = σύντομη εξήγηση και για τις δύο κατευθύνσεις.
 """
+import json
+from pathlib import Path
+from functools import lru_cache
 from pyspark.sql import DataFrame, Window
 from pyspark.sql import functions as F
 
 from scoring import TOP_K, category_score, coverage, location_score, total_score
 
 
+
+TAXONOMY_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "datasets"
+    / "taxonomy.json"
+)
+
+
+@lru_cache(maxsize=1)
+def _load_taxonomy_lookup():
+    """Load canonical terms and synonyms from shared taxonomy."""
+    with TAXONOMY_PATH.open("r", encoding="utf-8") as file:
+        taxonomy = json.load(file)
+
+    lookup = {}
+
+    for term in taxonomy["terms"]:
+        canonical = term["canonical"].strip().lower()
+
+        for alias in [canonical, *term.get("synonyms", [])]:
+            key = alias.strip().lower()
+
+            if key:
+                if key in lookup and lookup[key] != canonical:
+                    raise ValueError(
+                        f"Ambiguous taxonomy term: {key}"
+                    )
+
+                lookup[key] = canonical
+
+    if not lookup:
+        raise ValueError("Taxonomy is empty")
+
+    return lookup
+
+
 def _norm_list(col):
-    """lower + trim, αφαίρεση κενών και διπλών. Ο loader της Μιλένας δεν κανονικοποιεί τους
-    όρους (κρατά ό,τι έχει το JSON), οπότε το κάνει εδώ το matchmaking. Η κανονική
-    κανονικοποίηση συνωνύμων γίνεται upstream (normalizer Μαριφύλλης)· εδώ είναι δίχτυ ασφαλείας."""
-    cleaned = F.transform(F.coalesce(col, F.array().cast("array<string>")), lambda x: F.lower(F.trim(x)))
-    return F.array_distinct(F.filter(cleaned, lambda x: x != ""))
+    """Normalize synonyms, exclude unknown terms and remove duplicates."""
+    lookup = _load_taxonomy_lookup()
+
+    entries = [
+        F.lit(value)
+        for alias, canonical in sorted(lookup.items())
+        for value in (alias, canonical)
+    ]
+
+    taxonomy_map = F.create_map(*entries)
+
+    cleaned = F.transform(
+        F.coalesce(col, F.array().cast("array<string>")),
+        lambda x: F.lower(F.trim(x)),
+    )
+
+    canonical_terms = F.transform(
+        cleaned,
+        lambda x: F.element_at(taxonomy_map, x),
+    )
+
+    return F.array_distinct(
+        F.filter(
+            canonical_terms,
+            lambda x: x.isNotNull() & (x != ""),
+        )
+    )
+
 
 
 def prepare_profiles(profiles: DataFrame) -> DataFrame:

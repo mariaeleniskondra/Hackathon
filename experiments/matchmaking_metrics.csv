@@ -1,0 +1,2 @@
+data_revision,input_profiles,total_recommendations,profiles_with_recommendations,profiles_without_recommendations,profile_coverage_pct,mean_partners_per_profile,min_score,mean_score,max_score,self_matches,duplicate_pairs,top_k_violations,invalid_scores,compute_time_seconds
+1,478,2390,478,0,100.0,5.0,0.25,0.6188075313807536,1.0,0,0,0,0,45.0648

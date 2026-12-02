@@ -38,16 +38,42 @@ def coverage(needs: Column, offers: Column) -> Column:
     return F.when(n == 0, F.lit(0.0)).otherwise(F.size(F.array_intersect(needs, offers)) / n)
 
 
+
+
 def category_score(cat_a: Column, cat_b: Column) -> Column:
-    cond = cat_a.isNotNull() & cat_b.isNotNull() & (cat_a == cat_b)
+    valid = (
+        cat_a.isNotNull()
+        & cat_b.isNotNull()
+        & (F.trim(cat_a) != "")
+        & (F.trim(cat_b) != "")
+    )
+
+    cond = cat_a == cat_b
+
     for pair in COMPATIBLE_CATEGORIES:
         x, y = sorted(pair)
-        cond = cond | ((cat_a == F.lit(x)) & (cat_b == F.lit(y))) | ((cat_a == F.lit(y)) & (cat_b == F.lit(x)))
-    return F.when(cond, F.lit(1.0)).otherwise(F.lit(0.0))
+
+        cond = (
+            cond
+            | ((cat_a == F.lit(x)) & (cat_b == F.lit(y)))
+            | ((cat_a == F.lit(y)) & (cat_b == F.lit(x)))
+        )
+
+    return F.when(valid & cond, F.lit(1.0)).otherwise(F.lit(0.0))
 
 
 def location_score(loc_a: Column, loc_b: Column) -> Column:
-    return F.when(loc_a.isNotNull() & loc_b.isNotNull() & (loc_a == loc_b), F.lit(1.0)).otherwise(F.lit(0.0))
+    valid = (
+        loc_a.isNotNull()
+        & loc_b.isNotNull()
+        & (F.trim(loc_a) != "")
+        & (F.trim(loc_b) != "")
+    )
+
+    return F.when(
+        valid & (loc_a == loc_b),
+        F.lit(1.0),
+    ).otherwise(F.lit(0.0))
 
 
 def total_score(forward: Column, reverse: Column, category: Column, location: Column) -> Column:

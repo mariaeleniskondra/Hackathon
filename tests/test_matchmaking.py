@@ -114,3 +114,264 @@ def test_reason_mentions_concrete_terms(result):
     r = result[1][0]
     assert "digital marketing" in r.match_reason.lower()
     assert list(r.matched_skills) == ["digital marketing"]
+
+
+
+
+def test_synonyms_match_canonical_terms(spark, tmp_path):
+    """Synonyms must match their canonical taxonomy terms."""
+    import json
+
+    data = [
+        {
+            "id": 1,
+            "name": "A",
+            "category": "Technology",
+            "location": "Patras",
+            "needs": ["web dev"],
+            "skills": ["MYSQL"],
+        },
+        {
+            "id": 2,
+            "name": "B",
+            "category": "Technology",
+            "location": "Patras",
+            "services": ["Web Development"],
+            "needs": ["SQL"],
+        },
+    ]
+
+    p = tmp_path / "synonyms.json"
+    p.write_text(json.dumps(data), encoding="utf-8")
+
+    rows = compute_partners(load_profiles(spark, p)).collect()
+    pairs = {(r.profile_id, r.partner_id): r for r in rows}
+
+    assert set(pairs) == {(1, 2), (2, 1)}
+    assert pairs[(1, 2)].match_score == pytest.approx(1.0)
+    assert pairs[(2, 1)].match_score == pytest.approx(1.0)
+    assert pairs[(1, 2)].matched_skills == ["web development"]
+    assert pairs[(2, 1)].matched_skills == ["sql"]
+
+
+def test_unknown_terms_do_not_create_matches(spark, tmp_path):
+    """Unknown terms must not generate recommendations."""
+    import json
+
+    data = [
+        {
+            "id": 1,
+            "name": "A",
+            "category": "Technology",
+            "location": "Patras",
+            "needs": ["Quantum Knitting"],
+        },
+        {
+            "id": 2,
+            "name": "B",
+            "category": "Technology",
+            "location": "Patras",
+            "skills": ["Quantum Knitting"],
+        },
+    ]
+
+    p = tmp_path / "unknown_terms.json"
+    p.write_text(json.dumps(data), encoding="utf-8")
+
+    rows = compute_partners(load_profiles(spark, p)).collect()
+
+    assert rows == []
+
+
+def test_synonym_duplicates_are_removed(spark, tmp_path):
+    """Equivalent synonyms must not inflate coverage."""
+    import json
+    from matchmaking import prepare_profiles
+
+    data = [
+        {
+            "id": 1,
+            "name": "A",
+            "needs": [
+                "Web Development",
+                "web dev",
+                " WEB DEV ",
+                "website development",
+                "Quantum Knitting",
+                "",
+                None,
+            ],
+            "skills": ["SQL", "mysql", "MYSQL"],
+            "services": ["online marketing", "Digital Marketing"],
+        },
+    ]
+
+    p = tmp_path / "duplicates.json"
+    p.write_text(json.dumps(data), encoding="utf-8")
+
+    row = prepare_profiles(load_profiles(spark, p)).first()
+
+    assert row.needs == ["web development"]
+    assert row.skills == ["sql"]
+    assert row.services == ["digital marketing"]
+
+
+def test_unknown_terms_do_not_reduce_valid_coverage(spark, tmp_path):
+    """Only known canonical needs count towards coverage."""
+    import json
+
+    data = [
+        {
+            "id": 1,
+            "name": "A",
+            "category": "Technology",
+            "location": "Patras",
+            "needs": ["web dev", "Quantum Knitting"],
+        },
+        {
+            "id": 2,
+            "name": "B",
+            "category": "Technology",
+            "location": "Patras",
+            "services": ["Web Development"],
+        },
+    ]
+
+    p = tmp_path / "mixed_terms.json"
+    p.write_text(json.dumps(data), encoding="utf-8")
+
+    rows = compute_partners(load_profiles(spark, p)).collect()
+    pairs = {(r.profile_id, r.partner_id): r for r in rows}
+
+    assert set(pairs) == {(1, 2), (2, 1)}
+    assert pairs[(1, 2)].matched_skills == ["web development"]
+    assert pairs[(1, 2)].match_score == pytest.approx(0.7)
+    assert pairs[(2, 1)].match_score == pytest.approx(0.5)
+
+
+
+@pytest.mark.parametrize("missing_value", ["", "   ", None])
+def test_missing_category_and_location_get_no_bonus(
+    spark, tmp_path, missing_value
+):
+    """Missing metadata must not increase the match score."""
+    import json
+
+    data = [
+        {
+            "id": 1,
+            "name": "A",
+            "category": missing_value,
+            "location": missing_value,
+            "skills": ["SQL"],
+            "needs": ["Web Development"],
+        },
+        {
+            "id": 2,
+            "name": "B",
+            "category": missing_value,
+            "location": missing_value,
+            "skills": ["Web Development"],
+            "needs": ["SQL"],
+        },
+    ]
+
+    p = tmp_path / "missing_metadata.json"
+    p.write_text(json.dumps(data), encoding="utf-8")
+
+    rows = compute_partners(load_profiles(spark, p)).collect()
+
+    assert len(rows) == 2
+
+    for row in rows:
+        assert row.match_score == pytest.approx(0.8)
+
+
+
+def test_partial_needs_coverage(spark, tmp_path):
+    """Check exact scoring when only some needs are covered."""
+    import json
+
+    data = [
+        {
+            "id": 1,
+            "name": "A",
+            "category": "Technology",
+            "location": "Patras",
+            "needs": ["Web Development", "Python"],
+            "skills": ["SQL"],
+        },
+        {
+            "id": 2,
+            "name": "B",
+            "category": "Technology",
+            "location": "Patras",
+            "needs": ["SQL"],
+            "services": ["Web Development"],
+        },
+    ]
+
+    p = tmp_path / "partial_coverage.json"
+    p.write_text(json.dumps(data), encoding="utf-8")
+
+    rows = compute_partners(load_profiles(spark, p)).collect()
+    pairs = {(r.profile_id, r.partner_id): r for r in rows}
+
+    assert set(pairs) == {(1, 2), (2, 1)}
+    assert pairs[(1, 2)].match_score == pytest.approx(0.75)
+    assert pairs[(2, 1)].match_score == pytest.approx(0.85)
+    assert pairs[(1, 2)].matched_skills == ["web development"]
+    assert pairs[(2, 1)].matched_skills == ["sql"]
+
+
+def test_top_five_with_more_candidates(spark, tmp_path):
+    """Keep only five partners and resolve ties by partner ID."""
+    import json
+
+    data = [
+        {
+            "id": 1,
+            "name": "Main Profile",
+            "category": "Technology",
+            "location": "Patras",
+            "needs": ["Web Development"],
+        }
+    ]
+
+    for partner_id in range(8, 1, -1):
+        data.append(
+            {
+                "id": partner_id,
+                "name": f"Partner {partner_id}",
+                "category": "Technology",
+                "location": "Patras",
+                "skills": ["Web Development"],
+            }
+        )
+
+    p = tmp_path / "top_five.json"
+    p.write_text(json.dumps(data), encoding="utf-8")
+
+    rows = (
+        compute_partners(load_profiles(spark, p))
+        .filter("profile_id = 1")
+        .orderBy("rank_position")
+        .collect()
+    )
+
+    assert len(rows) == 5
+    assert [r.partner_id for r in rows] == [2, 3, 4, 5, 6]
+    assert [r.rank_position for r in rows] == [1, 2, 3, 4, 5]
+
+    for row in rows:
+        assert row.match_score == pytest.approx(0.7)
+
+
+def test_empty_dataset_returns_no_partners(spark):
+    """An empty dataset must return no recommendations."""
+    from data_loader import PROFILE_SCHEMA
+
+    profiles = spark.createDataFrame([], PROFILE_SCHEMA)
+    result = compute_partners(profiles)
+
+    assert result.count() == 0

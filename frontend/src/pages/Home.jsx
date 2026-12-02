@@ -1,8 +1,9 @@
 import { useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import ProfileCard from '../components/ProfileCard.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import FilterSidebar from '../components/FilterSidebar.jsx';
+import ProfileList from '../components/ProfileList.jsx';
+import Pagination from '../components/Pagination.jsx';
 import { fetchFilters, fetchProfiles } from '../services/profilesApi.js';
 import useApi from '../services/useApi.js';
 
@@ -65,38 +66,20 @@ export default function Home() {
         </div>
 
         <div>
-          {loading && <p className="muted">Loading profiles…</p>}
-          {error && <p className="error">Could not load profiles: {error.message}</p>}
-          {data && data.results.length === 0 && <p className="muted">No profiles match your search.</p>}
-
-          {data && data.results.length > 0 && (
-            <>
-              <p className="muted">
-                {data.total} profiles{search && <> for “{search}”</>}
-              </p>
-              <div className="grid">
-                {data.results.map((p) => (
-                  <ProfileCard key={p.id} profile={p} />
-                ))}
-              </div>
-              <div className="pager">
-                <button disabled={page <= 1} onClick={() => updateParam('page', String(page - 1))}>
-                  Previous
-                </button>
-                <span>
-                  Page {data.page} of {data.totalPages}
-                </span>
-                <button
-                  disabled={page >= data.totalPages}
-                  onClick={() => updateParam('page', String(page + 1))}
-                >
-                  Next
-                </button>
-              </div>
-            </>
+          <ProfileList data={data} loading={loading} error={error} search={search} />
+          {data && (
+            <Pagination
+              page={data.page}
+              totalPages={data.totalPages}
+              onPageChange={(p) => {
+                updateParam('page', String(p));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
           )}
         </div>
       </div>
     </section>
   );
 }
+

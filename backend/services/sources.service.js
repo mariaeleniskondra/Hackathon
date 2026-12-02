@@ -9,7 +9,7 @@ const SYNC_TIMEOUT_MS = 10 * 60 * 1000;
 
 // Allowlist: URL key -> source name in the `sources` table.
 // Keep in sync with SOURCES in connectors/sync.py (add platform_b there first).
-const SYNCABLE_SOURCES = { platform_a: 'Platform A' };
+const SYNCABLE_SOURCES = { platform_a: 'Platform A', platform_b: 'Platform B' };
 const MODES = ['full', 'incremental'];
 
 const isSyncable = (key) => Object.prototype.hasOwnProperty.call(SYNCABLE_SOURCES, key);

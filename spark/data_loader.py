@@ -58,7 +58,7 @@ def load_profiles(spark, file_path=SAMPLE_PATH):
         .schema(PROFILE_SCHEMA)
         .option("multiLine", True)
         .option("mode", "FAILFAST")
-        .json(file_path.as_uri())
+        .json(file_path.as_posix())
     )
 
     return profiles

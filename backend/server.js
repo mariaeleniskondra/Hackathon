@@ -10,7 +10,8 @@ app.use(express.json({ limit: '1mb' }));
 app.use(cors({ origin: (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',') }));
 
 app.use('/api/health', require('./routes/health.routes'));
-// app.use('/api/profiles', require('./routes/profiles.routes'));    // Ioanna
+app.use('/api/profiles', require('./routes/profiles.routes'));    // Ioanna
+app.use('/api/filters', require('./routes/filters.routes'));      // Ioanna
 app.use('/api', require('./routes/sources.routes'));              // Marifylli
 // app.use('/api/profiles', require('./routes/similarity.routes'));  // Milena
 // app.use('/api/profiles', require('./routes/matchmaking.routes')); // Niki
@@ -25,3 +26,4 @@ if (require.main === module) {
 }
 
 module.exports = app;
+

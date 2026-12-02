@@ -44,3 +44,20 @@ button:disabled { background: #9aa5b1; cursor: default; }
 .ml-list li { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0; border-bottom: 1px solid #f0f4f8; }
 .score { font-weight: 600; color: #2457c5; }
 @media (max-width: 600px) { .search-form { flex-direction: column; } h1 { font-size: 1.3rem; } }
+
+
+/* Search page: filters on the left, results on the right (one column on phones) */
+.search-layout { display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; align-items: start; }
+.filters { background: #fff; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.filters h2 { font-size: 1.05rem; margin: 0 0 0.75rem; }
+.filter { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.8rem; font-size: 0.9rem; }
+.filter select { padding: 0.4rem; border: 1px solid #cbd2d9; border-radius: 6px; font-size: 0.9rem; background: #fff; }
+button.secondary { background: #e4e7eb; color: #1f2933; width: 100%; }
+@media (max-width: 800px) {
+  .search-layout { grid-template-columns: 1fr; }
+}
+
+/* Page number buttons */
+.pager { flex-wrap: wrap; gap: 0.4rem; }
+button.page { background: #fff; color: #2457c5; border: 1px solid #cbd2d9; min-width: 2.4rem; }
+button.page.current { background: #2457c5; color: #fff; border-color: #2457c5; }

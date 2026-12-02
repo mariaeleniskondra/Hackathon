@@ -21,7 +21,7 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR) not in sys.path:  # allow `python3 connectors/sync.py`
     sys.path.insert(0, str(ROOT_DIR))
 
-from connectors import connector_a  # noqa: E402
+from connectors import connector_a, connector_b # noqa: E402
 from connectors.repository import MODES, get_source_id  # noqa: E402
 
 # source key -> display name in `sources` table and the function that runs it.
@@ -31,6 +31,11 @@ SOURCES = {
         "name": connector_a.SOURCE_NAME,
         "run": connector_a.run,
         "default_file": connector_a.DEFAULT_FILE,
+    },
+    "platform_b": {
+        "name": connector_b.SOURCE_NAME,
+        "run": connector_b.run,
+        "default_file": connector_b.DEFAULT_FILE,
     },
 }
 

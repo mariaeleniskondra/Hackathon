@@ -47,15 +47,65 @@ async function attachTerms(conn, rows) {
   return rows;
 }
 
-async function listProfiles({ page, limit }) {
-  const [[countRow]] = await pool.query('SELECT COUNT(*) AS total FROM profiles');
+// Escape % and _ so the user's text is matched literally inside LIKE.
+function likePattern(text) {
+  return `%${text.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+}
+
+// Builds "WHERE ..." + params from the filters. Every filter is combined with AND.
+// Term filters use EXISTS, so a profile never appears twice and COUNT(*) is exact.
+function buildWhere(filters) {
+  const clauses = [];
+  const params = [];
+
+  if (filters.search) {
+    const like = likePattern(filters.search);
+    const termMatch = ['profile_skills', 'profile_services', 'profile_products']
+      .map((table) => `EXISTS (SELECT 1 FROM ${table} l JOIN terms t ON t.term_id = l.term_id
+                                WHERE l.profile_id = p.id AND t.name LIKE ?)`)
+      .join(' OR ');
+    clauses.push(`(p.name LIKE ? OR p.description LIKE ? OR ${termMatch})`);
+    params.push(like, like, like, like, like);
+  }
+  if (filters.type) {
+    clauses.push('p.type = ?');
+    params.push(filters.type);
+  }
+  if (filters.category) {
+    clauses.push('p.category = ?');
+    params.push(filters.category);
+  }
+  if (filters.location) {
+    clauses.push('p.location = ?');
+    params.push(filters.location);
+  }
+  if (filters.source) {
+    clauses.push('s.name = ?');
+    params.push(filters.source);
+  }
+  if (filters.skill) {
+    clauses.push(`EXISTS (SELECT 1 FROM profile_skills l JOIN terms t ON t.term_id = l.term_id
+                          WHERE l.profile_id = p.id AND t.name = ?)`);
+    params.push(filters.skill);
+  }
+
+  return { where: clauses.length ? `WHERE ${clauses.join(' AND ')}` : '', params };
+}
+
+async function listProfiles({ page, limit, filters = {} }) {
+  const { where, params } = buildWhere(filters);
+  const [[countRow]] = await pool.query(
+    `SELECT COUNT(*) AS total FROM profiles p JOIN sources s ON s.source_id = p.source_id ${where}`,
+    params
+  );
   const total = Number(countRow.total);
   const [rows] = await pool.query(
     `SELECT ${PROFILE_COLUMNS}
        FROM profiles p JOIN sources s ON s.source_id = p.source_id
+      ${where}
       ORDER BY p.name, p.id
       LIMIT ? OFFSET ?`,
-    [limit, (page - 1) * limit]
+    [...params, limit, (page - 1) * limit]
   );
   await attachTerms(pool, rows);
   return { results: rows, page, limit, total, totalPages: Math.ceil(total / limit) };

@@ -32,7 +32,7 @@ def test_mapping_and_normalization():
     assert profile["external_id"] == "FR001"
     assert profile["name"] == "Anna Demo"
     assert profile["type"] == "Freelancer"
-    assert profile["category"] == "Designer"
+    assert profile["category"] == "Design"
     assert profile["location"] == "Patras"
     assert profile["skills"] == ["Figma", "Photoshop"]
     assert profile["services"] == ["UX/UI Design"]
@@ -52,6 +52,16 @@ def test_profile_kind_variants(kind, expected):
     profile, _ = prepare_record(_raw(profile_kind=kind))
     assert profile["type"] == expected
 
+
+@pytest.mark.parametrize("profession, category", [
+    ("Software Developer", "Technology"), ("data analyst", "Data & Analytics"),
+    ("MARKETING SPECIALIST", "Marketing"), ("Designer", "Design"),
+    ("Business Consultant", "Business Services"),
+    ("Beekeeper", "Beekeeper"), ("", None),
+])
+def test_profession_is_mapped_to_platform_a_category(profession, category):
+    profile, _ = prepare_record(_raw(profession=profession))
+    assert profile["category"] == category
 
 def test_missing_url_is_built_from_id():
     profile, _ = prepare_record(_raw(profile_url=""))
@@ -111,4 +121,3 @@ def test_sample_file_rejects_exactly_the_expected_rows():
     rejected = sum(1 for r in rows if not validate_profile(prepare_record(r)[0])[0])
     assert len(rows) == meta["count"]
     assert rejected == meta["expected_rejected"]
-    

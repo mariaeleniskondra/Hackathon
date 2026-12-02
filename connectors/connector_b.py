@@ -34,6 +34,23 @@ SOURCE_URL = "https://platform-b.example"
 DEFAULT_FILE = ROOT_DIR / "datasets" / "platform_b.csv"
 REQUIRED_COLUMNS = {"freelancer_id", "full_name", "profile_kind"}
 
+# Profession (Platform B) -> category name used by Platform A.
+# Matched case-insensitively; an unknown profession is kept as it is.
+PROFESSION_TO_CATEGORY = {
+    "software developer": "Technology",
+    "data analyst": "Data & Analytics",
+    "marketing specialist": "Marketing",
+    "designer": "Design",
+    "business consultant": "Business Services",
+}
+
+
+def map_category(profession):
+    text = clean_text(profession)
+    if not text:
+        return None
+    return PROFESSION_TO_CATEGORY.get(text.casefold(), text)
+
 
 def prepare_record(raw):
     """Raw Platform B row (dict of strings) -> (profile, terms). No database access."""
@@ -56,7 +73,7 @@ def prepare_record(raw):
         "name": clean_text(raw.get("full_name")),
         "type": normalize_type(raw.get("profile_kind")),
         "description": clean_text(raw.get("description")) or None,
-        "category": clean_text(raw.get("profession")) or None,
+        "category": map_category(raw.get("profession")),
         "location": normalize_location(raw.get("city")),
         "source": SOURCE_NAME,
         "source_url": SOURCE_URL,

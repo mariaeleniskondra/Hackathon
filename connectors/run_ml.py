@@ -1,6 +1,7 @@
 """Run the ML pipelines whose stored results are older than the data.
 
   python3 connectors/run_ml.py
+  python3 connectors/run_ml.py --wait 3600   # queue behind a sync or a run
 
 A pipeline is STALE when computed_revision in its own state table differs from
 ml_state.data_revision, so changes from sync AND from the CRUD API count.
@@ -85,8 +86,8 @@ def _scalar(conn, sql, params=()):
     return row[0] if row else None
 
 
-def _get_lock(conn, name):
-    return _scalar(conn, "SELECT GET_LOCK(%s, 0)", (name,)) == 1
+def _get_lock(conn, name, wait_seconds=0):
+    return _scalar(conn, "SELECT GET_LOCK(%s, %s)", (name, wait_seconds)) == 1
 
 
 def _release_lock(conn, name):
@@ -103,11 +104,11 @@ def _computed_revision(conn, table):
     return _scalar(conn, f"SELECT computed_revision FROM {table} WHERE id = 1")
 
 
-def _export_snapshot(conn, out_path):
+def _export_snapshot(conn, out_path, wait_seconds):
     """Export while no sync is running. Returns (metadata, problem), where
     problem is None or (status, detail). The sync lock is released before the
     pipelines start: they take it themselves when they publish."""
-    if not _get_lock(conn, SYNC_LOCK_NAME):
+    if not _get_lock(conn, SYNC_LOCK_NAME, wait_seconds):
         return None, ("busy", "a sync is running")
     try:
         last = _scalar(conn, "SELECT status FROM sync_logs ORDER BY id DESC LIMIT 1")
@@ -152,7 +153,7 @@ def _run_one(conn, spec, export_path, revision, runner):
     return outcome
 
 
-def _run_stale(conn, pipelines, runner):
+def _run_stale(conn, pipelines, runner, wait_seconds):
     revision = _scalar(conn, "SELECT data_revision FROM ml_state WHERE id = 1")
     report, stale = {}, []
     for name, spec in pipelines.items():
@@ -176,7 +177,7 @@ def _run_stale(conn, pipelines, runner):
 
     with TemporaryDirectory(prefix="smarthelix_ml_") as tmp:
         export_path = Path(tmp) / "profiles.json"
-        metadata, problem = _export_snapshot(conn, export_path)
+        metadata, problem = _export_snapshot(conn, export_path, wait_seconds)
         if problem:
             return _result(problem[0], revision, report, problem[1])
         revision = metadata["data_revision"]
@@ -189,25 +190,33 @@ def _run_stale(conn, pipelines, runner):
     return _result(_overall([report[n]["status"] for n in stale]), revision, report)
 
 
-def run_ml(conn, pipelines=None, runner=run_script):
-    """Run every stale pipeline. Pipeline problems are returned as statuses."""
-    if not _get_lock(conn, LOCK_NAME):
+def run_ml(conn, pipelines=None, runner=run_script, wait_seconds=0):
+    """Run every stale pipeline. Pipeline problems are returned as statuses.
+
+    wait_seconds: how long to wait for a running sync or ML run before giving
+    up with "busy"."""
+    if not _get_lock(conn, LOCK_NAME, wait_seconds):
         return _result("busy", detail="another ML run is in progress")
     try:
         return _run_stale(conn, PIPELINES if pipelines is None else pipelines,
-                          runner)
+                          runner, wait_seconds)
     finally:
         _release_lock(conn, LOCK_NAME)
 
 
 def main():
-    argparse.ArgumentParser(
-        description="Run the ML pipelines with outdated results.").parse_args()
+    parser = argparse.ArgumentParser(
+        description="Run the ML pipelines with outdated results.")
+    parser.add_argument("--wait", type=int, default=0, metavar="SECONDS",
+                        help="wait this long for a running sync or ML run")
+    args = parser.parse_args()
+    if args.wait < 0:  # MySQL would wait for ever
+        parser.error("--wait must not be negative")
 
     from connectors.database_connection import get_connection
     conn = get_connection()
     try:
-        result = run_ml(conn)
+        result = run_ml(conn, wait_seconds=args.wait)
     finally:
         conn.close()
     print(json.dumps(result, indent=2, default=str))

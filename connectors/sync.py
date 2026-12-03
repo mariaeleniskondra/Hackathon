@@ -22,6 +22,7 @@ if str(ROOT_DIR) not in sys.path:  # allow `python3 connectors/sync.py`
     sys.path.insert(0, str(ROOT_DIR))
 
 from connectors import connector_a, connector_b # noqa: E402
+from connectors.ml_trigger import trigger_after_sync  # noqa: E402
 from connectors.repository import MODES, get_source_id  # noqa: E402
 
 # source key -> display name in `sources` table and the function that runs it.
@@ -145,6 +146,9 @@ def main():
         result = run_sync(conn, args.source, args.mode, args.file)
     finally:
         conn.close()
+    ml_run = trigger_after_sync(result)  # after the sync lock is released
+    if ml_run:
+        result["ml_run"] = ml_run
     print(json.dumps(result, indent=2, default=str))
     sys.exit(result["exit_code"])
 

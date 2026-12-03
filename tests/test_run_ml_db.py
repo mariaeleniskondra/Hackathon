@@ -1,6 +1,7 @@
 """run_ml.py against a real (throw-away) MySQL database with FAKE pipelines
 (no Spark). Skipped without MySQL."""
 import json
+import threading
 
 import pytest
 
@@ -180,3 +181,40 @@ def test_empty_database_runs_nothing(conn, pipelines):
     result = run_ml.run_ml(conn, pipelines, runner)
     assert (result["status"], result["exit_code"]) == ("empty", 0)
     assert runner.calls == []
+
+
+@pytest.mark.parametrize("lock", [SYNC_LOCK, run_ml.LOCK_NAME])
+def test_a_waiting_run_continues_when_the_lock_is_released(conn, pipelines, lock):
+    other = dbc.get_connection(database=TEST_DB)
+    cur = other.cursor()
+    cur.execute("SELECT GET_LOCK(%s, 0)", (lock,))
+    assert cur.fetchone()[0] == 1
+
+    def release():
+        cur.execute("SELECT RELEASE_LOCK(%s)", (lock,))
+        cur.fetchone()
+
+    timer = threading.Timer(1.0, release)
+    timer.start()
+    try:
+        runner = FakeRunner()
+        result = run_ml.run_ml(conn, pipelines, runner, wait_seconds=20)
+        assert result["status"] == "success"
+        assert runner.names == list(NAMES)
+    finally:
+        timer.join()
+        cur.close()
+        other.close()
+
+
+def test_waiting_gives_up_after_the_limit(conn, pipelines):
+    other = dbc.get_connection(database=TEST_DB)
+    cur = other.cursor()
+    cur.execute("SELECT GET_LOCK(%s, 0)", (run_ml.LOCK_NAME,))
+    assert cur.fetchone()[0] == 1
+    try:
+        result = run_ml.run_ml(conn, pipelines, FakeRunner(), wait_seconds=1)
+        assert result["status"] == "busy"
+    finally:
+        cur.close()
+        other.close()

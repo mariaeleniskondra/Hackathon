@@ -1,5 +1,14 @@
 """run_ml.run_script: how a pipeline process is started. No MySQL, no Spark."""
+import pytest
+
 from connectors import run_ml
+
+
+@pytest.fixture(autouse=True)
+def own_environment(monkeypatch):
+    """A developer's .env (ML_PYTHON for Spark) must not change these tests."""
+    monkeypatch.delenv("ML_PYTHON", raising=False)
+    monkeypatch.delenv("ML_TIMEOUT_SECONDS", raising=False)
 
 
 def _script(tmp_path, body):

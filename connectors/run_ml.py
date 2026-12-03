@@ -15,6 +15,10 @@ Contract for a pipeline script (see PIPELINES):
 A pipeline whose script or state table does not exist yet is reported as
 "unavailable" and left alone.
 
+ml_state.computed_revision is written only here: it is the revision that EVERY
+pipeline has published, so it does not move while one of them is unavailable
+or has never published. The pipelines write their own state table only.
+
 Optional environment variables:
   ML_PYTHON           interpreter for the pipelines (default: this one)
   ML_TIMEOUT_SECONDS  limit per pipeline (default: 1800)
@@ -190,6 +194,28 @@ def _run_stale(conn, pipelines, runner, wait_seconds):
     return _result(_overall([report[n]["status"] for n in stale]), revision, report)
 
 
+def _update_common_revision(conn, pipelines):
+    """Set ml_state.computed_revision to the lowest revision among the pipeline
+    state tables, if all of them have one. Returns the stored value."""
+    computed = [
+        _computed_revision(conn, spec["state_table"])
+        if _table_exists(conn, spec["state_table"]) else None
+        for spec in pipelines.values()
+    ]
+    if computed and None not in computed:
+        common = min(computed)
+        cur = conn.cursor()
+        try:
+            cur.execute(
+                "UPDATE ml_state SET computed_revision = %s, "
+                "computed_at = UTC_TIMESTAMP() "
+                "WHERE id = 1 AND computed_revision <> %s", (common, common))
+            conn.commit()
+        finally:
+            cur.close()
+    return _scalar(conn, "SELECT computed_revision FROM ml_state WHERE id = 1")
+
+
 def run_ml(conn, pipelines=None, runner=run_script, wait_seconds=0):
     """Run every stale pipeline. Pipeline problems are returned as statuses.
 
@@ -197,9 +223,11 @@ def run_ml(conn, pipelines=None, runner=run_script, wait_seconds=0):
     up with "busy"."""
     if not _get_lock(conn, LOCK_NAME, wait_seconds):
         return _result("busy", detail="another ML run is in progress")
+    pipelines = PIPELINES if pipelines is None else pipelines
     try:
-        return _run_stale(conn, PIPELINES if pipelines is None else pipelines,
-                          runner, wait_seconds)
+        result = _run_stale(conn, pipelines, runner, wait_seconds)
+        result["computed_revision"] = _update_common_revision(conn, pipelines)
+        return result
     finally:
         _release_lock(conn, LOCK_NAME)
 

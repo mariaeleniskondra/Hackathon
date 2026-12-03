@@ -44,7 +44,8 @@ def _publish(name, revision):
 @pytest.fixture(autouse=True)
 def clean(conn, tmp_path):
     _execute(conn, "DELETE FROM sync_logs", "DELETE FROM profiles",
-             "UPDATE ml_state SET data_revision = 0 WHERE id = 1")
+             "UPDATE ml_state SET data_revision = 0, computed_revision = 0, "
+             "computed_at = NULL WHERE id = 1")
     for name in NAMES:
         _execute(conn, f"DROP TABLE IF EXISTS {name}_state",
                  f"CREATE TABLE {name}_state (id TINYINT PRIMARY KEY, "
@@ -218,3 +219,45 @@ def test_waiting_gives_up_after_the_limit(conn, pipelines):
     finally:
         cur.close()
         other.close()
+
+
+def _common():
+    """ml_state.computed_revision: the revision every pipeline has reached."""
+    return _value("SELECT computed_revision FROM ml_state WHERE id = 1")
+
+
+def test_common_revision_is_set_when_every_pipeline_has_published(conn, pipelines):
+    result = run_ml.run_ml(conn, pipelines, FakeRunner())
+    assert result["computed_revision"] == 1
+    assert _common() == 1
+    assert _value("SELECT computed_at FROM ml_state WHERE id = 1") is not None
+
+
+def test_common_revision_follows_the_slowest_pipeline(conn, pipelines):
+    run_ml.run_ml(conn, pipelines, FakeRunner())
+    _execute(conn, "UPDATE ml_state SET data_revision = 2 WHERE id = 1")
+    result = run_ml.run_ml(conn, pipelines, FakeRunner(codes={"matchmaking": 1}))
+    assert result["computed_revision"] == 1
+    assert _common() == 1
+    run_ml.run_ml(conn, pipelines, FakeRunner())
+    assert _common() == 2
+
+
+def test_common_revision_waits_for_a_pipeline_that_never_published(conn, pipelines):
+    run_ml.run_ml(conn, pipelines, FakeRunner(codes={"matchmaking": 1}))
+    assert _common() == 0
+
+
+def test_common_revision_waits_for_an_unavailable_pipeline(conn, pipelines):
+    pipelines["matchmaking"]["state_table"] = "no_such_state"
+    result = run_ml.run_ml(conn, pipelines, FakeRunner())
+    assert result["status"] == "success"
+    assert _common() == 0
+
+
+def test_common_revision_catches_up_after_manual_pipeline_runs(conn, pipelines):
+    for name in NAMES:  # published by hand, without run_ml
+        _publish(name, 1)
+    result = run_ml.run_ml(conn, pipelines, FakeRunner())
+    assert result["status"] == "up_to_date"
+    assert _common() == 1

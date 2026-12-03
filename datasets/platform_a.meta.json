@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "count": 500,
+  "problems": {
+    "missing_name": 8,
+    "missing_id": 7,
+    "invalid_date": 7,
+    "list_as_string": 7,
+    "messy_text": 7,
+    "unknown_term": 7,
+    "city_variant": 7
+  },
+  "expected_rejected": 22
+}

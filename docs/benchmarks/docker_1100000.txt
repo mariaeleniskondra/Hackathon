@@ -1,0 +1,94 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/02 14:13:38 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+===== DATASET GENERATION =====
+[Stage 0:>                                                          (0 + 8) / 8][Stage 0:==============>                                            (2 + 6) / 8][Stage 0:=============================>                             (4 + 4) / 8][Stage 0:============================================>              (6 + 2) / 8][Stage 0:===================================================>       (7 + 1) / 8]                                                                                Generated vectors: 1100000
+Vector dimensions: 128
+Synthetic clusters: 20
+Random seed: 42
+Generation time: 20.240s
+Vector validation: PASSED
+
+===== LSH INDEX CREATION =====
+[Stage 5:>                                                          (0 + 1) / 1]                                                                                [Stage 6:>                                                          (0 + 1) / 1]                                                                                [Stage 7:>                                                          (0 + 8) / 8][Stage 7:=======>                                                   (1 + 7) / 8][Stage 7:==============>                                            (2 + 6) / 8][Stage 7:=============================>                             (4 + 4) / 8][Stage 7:============================================>              (6 + 2) / 8]                                                                                Indexed vectors: 1100000
+Bucket length: 0.02
+Hash tables: 12
+Index build time: 16.090s
+
+Query IDs: [233479, 52452, 576779, 513576, 468107]
+
+===== WARMUP =====
+[Stage 13:>                                                         (0 + 8) / 8][Stage 13:=======>                                                  (1 + 7) / 8][Stage 13:===========================================>              (6 + 2) / 8]                                                                                
+============================================================
+QUERY ID: 233479
+============================================================
+[Stage 20:>                                                         (0 + 8) / 8][Stage 20:=======>                                                  (1 + 7) / 8][Stage 20:==============>                                           (2 + 6) / 8][Stage 20:====================================>                     (5 + 3) / 8]                                                                                Exact Top-K: [677659, 396459, 604339, 399759, 498699]
+LSH Top-K: [677659, 396459, 604339, 399759, 498699]
+Recall@5: 100.00%
+Exact time: 8.733s
+LSH time: 0.529s
+Speedup: 16.512x
+
+============================================================
+QUERY ID: 52452
+============================================================
+[Stage 29:>                                                         (0 + 8) / 8][Stage 29:=======>                                                  (1 + 7) / 8][Stage 29:=====================>                                    (3 + 5) / 8]                                                                                Exact Top-K: [1009592, 786652, 689272, 19672, 442752]
+LSH Top-K: [1009592, 786652, 689272, 19672, 442752]
+Recall@5: 100.00%
+Exact time: 7.155s
+LSH time: 0.538s
+Speedup: 13.296x
+
+============================================================
+QUERY ID: 576779
+============================================================
+[Stage 32:>                                                         (0 + 8) / 8][Stage 32:==============>                                           (2 + 6) / 8][Stage 32:====================================>                     (5 + 3) / 8]                                                                                Exact Top-K: [3999, 272879, 159299, 614239, 1019419]
+LSH Top-K: [3999, 272879, 159299, 614239, 1019419]
+Recall@5: 100.00%
+Exact time: 7.879s
+LSH time: 0.589s
+Speedup: 13.386x
+
+============================================================
+QUERY ID: 513576
+============================================================
+[Stage 43:>                                                         (0 + 8) / 8][Stage 43:=======>                                                  (1 + 7) / 8][Stage 43:=====================>                                    (3 + 5) / 8]                                                                                Exact Top-K: [6136, 168596, 1088396, 424596, 1046896]
+LSH Top-K: [6136, 168596, 1088396, 424596, 1046896]
+Recall@5: 100.00%
+Exact time: 7.977s
+LSH time: 0.562s
+Speedup: 14.184x
+
+============================================================
+QUERY ID: 468107
+============================================================
+[Stage 46:>                                                         (0 + 8) / 8][Stage 46:=======>                                                  (1 + 7) / 8][Stage 46:=============================>                            (4 + 4) / 8]                                                                                Exact Top-K: [709747, 853427, 169627, 57647, 303067]
+LSH Top-K: [709747, 853427, 169627, 57647, 303067]
+Recall@5: 100.00%
+Exact time: 8.138s
+LSH time: 0.557s
+Speedup: 14.608x
+
+============================================================
+FINAL SCALING BENCHMARK SUMMARY
+============================================================
+Total vectors: 1100000
+Indexed vectors: 1100000
+Dimensions: 128
+Number of queries: 5
+Top-K: 5
+Bucket length: 0.02
+Hash tables: 12
+Average Recall@5: 100.00%
+Minimum Recall@5: 100.00%
+Maximum Recall@5: 100.00%
+Average exact time: 7.976s
+Average LSH time: 0.555s
+Median exact time: 7.977s
+Median LSH time: 0.557s
+Average speedup: 14.371x
+Dataset generation time: 20.240s
+Index build time: 16.090s
+
+SCALING BENCHMARK COMPLETED SUCCESSFULLY!

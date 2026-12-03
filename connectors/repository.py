@@ -9,6 +9,7 @@ A connector only supplies `prepare(raw) -> (profile, terms)`:
 """
 import hashlib
 import json
+import logging
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -182,19 +183,33 @@ def import_records(conn, source_name, raw_records, prepare,
 
     One transaction per batch, one savepoint per record: a bad record is
     rolled back and written to the rejected file, the import continues.
-    data_revision grows once, and only if something really changed.
-    Returns a dict of counters."""
+    Every batch that changes data raises data_revision in the SAME
+    transaction, so saved profiles and the revision cannot disagree, even if
+    the import dies half-way.
+    Returns a dict of counters. If the import itself fails, the exception is
+    re-raised with `committed_stats`: the counters of what was already saved."""
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
 
     cur = conn.cursor(buffered=True)
     rejected = _RejectedWriter(rejected_path, source_name)
     stats = {"total": 0, "inserted": 0, "updated": 0, "skipped": 0, "failed": 0}
+    committed = dict(stats)
+
+    def commit_batch():
+        written = stats["inserted"] + stats["updated"]
+        if written > committed["inserted"] + committed["updated"]:
+            bump_data_revision(cur)
+        conn.commit()
+        committed.update(stats)
 
     try:
         source_id = get_source_id(cur, source_name)
 
         for index, raw in enumerate(raw_records):
+            # Checked before the record, so a rejected one cannot skip it.
+            if index and index % batch_size == 0:
+                commit_batch()
             stats["total"] += 1
 
             try:
@@ -218,14 +233,13 @@ def import_records(conn, source_name, raw_records, prepare,
                 stats["failed"] += 1
                 rejected.write(index, raw, [f"database error: {exc}"])
 
-            if stats["total"] % batch_size == 0:
-                conn.commit()
-
-        if stats["inserted"] or stats["updated"]:
-            bump_data_revision(cur)
-        conn.commit()
-    except Exception:
-        conn.rollback()
+        commit_batch()
+    except Exception as exc:
+        exc.committed_stats = dict(committed)
+        try:
+            conn.rollback()
+        except Exception:  # connection already lost: keep the original error
+            logging.getLogger(__name__).warning("rollback failed", exc_info=True)
         raise
     finally:
         rejected.close()

@@ -1,3 +1,4 @@
+
 FROM python:3.10-slim-bookworm
 
 ENV PYTHONUNBUFFERED=1
@@ -16,6 +17,7 @@ COPY spark/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY spark/*.py ./spark/
+COPY connectors/ ./connectors/
 COPY tests/fixtures/ ./tests/fixtures/
 
 CMD ["python", "spark/spark_config.py"]

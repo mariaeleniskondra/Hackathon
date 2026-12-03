@@ -82,17 +82,25 @@ def run_sync(conn, source_key, mode, path=None):
         log_id = cur.lastrowid
         conn.commit()  # visible to the API while the sync runs
 
-        stats, error = None, None
+        stats, error, saved = None, None, None
         try:
             stats = source["run"](conn, path or source["default_file"], mode)
         except Exception as exc:  # whole import failed (file missing, DB down ...)
-            conn.rollback()
+            saved = getattr(exc, "committed_stats", None)
             error = f"{type(exc).__name__}: {exc}"
+            conn.rollback()
 
         if error:
-            status, counters = "failed", {"inserted": 0, "updated": 0,
-                                          "skipped": 0, "failed": 0}
-            summary = error[:2000]
+            # Batches committed before the failure stay saved: report them.
+            status = "failed"
+            counters = saved or {"inserted": 0, "updated": 0,
+                                 "skipped": 0, "failed": 0}
+            summary = error
+            if counters["inserted"] or counters["updated"]:
+                summary = (f"{counters['inserted']} inserted and "
+                           f"{counters['updated']} updated were committed "
+                           f"before the failure. {error}")
+            summary = summary[:2000]
         else:
             status = _final_status(stats)
             counters = stats

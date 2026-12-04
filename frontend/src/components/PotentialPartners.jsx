@@ -1,34 +1,135 @@
-import { Link as RouterLink } from 'react-router-dom';
-import { apiGet } from '../services/profilesApi.js';
-import useApi from '../services/useApi.js';
 
-// TEMPORARY - owner after merge: Niki
+import { fetchPartners } from '../services/partnersApi.js';
+import useApi from '../services/useApi.js';
+import PartnerCard from './PartnerCard.jsx';
+import './PotentialPartners.css';
+
+function formatComputedAt(value) {
+  if (!value) return null;
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return null;
+  }
+
+  return date.toLocaleString('en-GB', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'UTC',
+  }) + ' UTC';
+}
+
 export default function PotentialPartners({ profileId }) {
   const { data, loading, error } = useApi(
-    (signal) => apiGet(`/profiles/${profileId}/partners`, { signal }),
+    (signal) => fetchPartners(profileId, { signal }),
     [profileId]
   );
 
+  const partners = data?.partners ?? [];
+
+  const notComputed = Boolean(data) && (
+    data.computed_revision == null ||
+    data.computed_at == null
+  );
+
+  const computedAt = formatComputedAt(data?.computed_at);
+
   return (
-    <div className="panel">
-      <h3>Potential partners</h3>
-      {loading && <p className="muted">Loading…</p>}
-      {error && <p className="muted">Partner suggestions are not available yet.</p>}
-      {data?.stale && <p className="warning">Results may be out of date.</p>}
-      {data && data.results.length === 0 && <p className="muted">No partner suggestions.</p>}
-      {data && data.results.length > 0 && (
-        <ul className="ml-list">
-          {data.results.map((r) => (
-            <li key={r.id}>
-              <div>
-                <RouterLink to={`/profiles/${r.id}`}>{r.name}</RouterLink>
-                {r.match_reason && <p className="muted small">{r.match_reason}</p>}
-              </div>
-              <span className="score">{Math.round(r.match_score * 100)}%</span>
-            </li>
-          ))}
-        </ul>
+    <section
+      className="panel partners-panel"
+      aria-label="Potential partners"
+      aria-busy={loading}
+    >
+      <div className="partners-panel-header">
+        <h3>Potential partners</h3>
+
+        {!loading && !error && partners.length > 0 && (
+          <span className="partners-count">
+            {partners.length} suggestions
+          </span>
+        )}
+      </div>
+
+      <p className="muted partners-intro">
+        Suggested collaborators based on complementary
+        skills, services and business needs.
+      </p>
+
+      {loading && (
+        <p className="muted" role="status">
+          Loading partner suggestions...
+        </p>
       )}
-    </div>
+
+      {!loading && error && (
+        <p className="error" role="alert">
+          Unable to load partner suggestions.
+          Please try again later.
+        </p>
+      )}
+
+      {!loading && !error && data && (
+        <>
+          {notComputed && (
+            <p className="muted" role="status">
+              Partner suggestions have not been
+              computed yet.
+            </p>
+          )}
+
+          {!notComputed && data.stale && (
+            <p className="warning partners-warning" role="status">
+              These suggestions may be out of date.
+              Updated recommendations require a new
+              matchmaking computation.
+            </p>
+          )}
+
+          {!notComputed && partners.length === 0 && (
+            <p className="muted">
+              {data.stale
+                ? 'No stored partner suggestions are available.'
+                : 'No matching partners found.'}
+            </p>
+          )}
+
+          {partners.length > 0 && (
+            <>
+              <ul className="partner-list">
+                {partners.map((partner) => (
+                  <PartnerCard
+                    key={partner.id}
+                    partner={partner}
+                  />
+                ))}
+              </ul>
+
+              <p className="muted partners-score-note">
+                Match scores indicate rule-based compatibility,
+                not the probability of a successful collaboration.
+              </p>
+            </>
+          )}
+
+          {!notComputed && (
+            <footer className="partners-footer">
+              {computedAt && (
+                <p>Last computed: {computedAt}</p>
+              )}
+
+              {data.computed_revision != null && (
+                <p>
+                  Computed revision: {data.computed_revision}
+                  {data.data_revision != null && (
+                    <> · Current revision: {data.data_revision}</>
+                  )}
+                </p>
+              )}
+            </footer>
+          )}
+        </>
+      )}
+    </section>
   );
 }

@@ -17,6 +17,7 @@ services:
       - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
       - ./database/similarity_schema.sql:/docker-entrypoint-initdb.d/03-similarity.sql:ro
+      - ./database/matchmaking_schema.sql:/docker-entrypoint-initdb.d/04-matchmaking.sql:ro
 
     healthcheck:
       test:

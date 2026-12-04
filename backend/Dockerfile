@@ -24,6 +24,8 @@ RUN apt-get update && \
 
 # Node.js 22
 COPY --from=node-deps /usr/local/bin/node /usr/local/bin/node
+COPY --from=node-deps /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 
 WORKDIR /app
 

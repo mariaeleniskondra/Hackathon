@@ -22,6 +22,7 @@ if str(ROOT_DIR) not in sys.path:  # allow `python3 connectors/sync.py`
     sys.path.insert(0, str(ROOT_DIR))
 
 from connectors import connector_a, connector_b # noqa: E402
+from connectors.ml_trigger import trigger_after_sync  # noqa: E402
 from connectors.repository import MODES, get_source_id  # noqa: E402
 
 # source key -> display name in `sources` table and the function that runs it.
@@ -82,17 +83,25 @@ def run_sync(conn, source_key, mode, path=None):
         log_id = cur.lastrowid
         conn.commit()  # visible to the API while the sync runs
 
-        stats, error = None, None
+        stats, error, saved = None, None, None
         try:
             stats = source["run"](conn, path or source["default_file"], mode)
         except Exception as exc:  # whole import failed (file missing, DB down ...)
-            conn.rollback()
+            saved = getattr(exc, "committed_stats", None)
             error = f"{type(exc).__name__}: {exc}"
+            conn.rollback()
 
         if error:
-            status, counters = "failed", {"inserted": 0, "updated": 0,
-                                          "skipped": 0, "failed": 0}
-            summary = error[:2000]
+            # Batches committed before the failure stay saved: report them.
+            status = "failed"
+            counters = saved or {"inserted": 0, "updated": 0,
+                                 "skipped": 0, "failed": 0}
+            summary = error
+            if counters["inserted"] or counters["updated"]:
+                summary = (f"{counters['inserted']} inserted and "
+                           f"{counters['updated']} updated were committed "
+                           f"before the failure. {error}")
+            summary = summary[:2000]
         else:
             status = _final_status(stats)
             counters = stats
@@ -137,6 +146,9 @@ def main():
         result = run_sync(conn, args.source, args.mode, args.file)
     finally:
         conn.close()
+    ml_run = trigger_after_sync(result)  # after the sync lock is released
+    if ml_run:
+        result["ml_run"] = ml_run
     print(json.dumps(result, indent=2, default=str))
     sys.exit(result["exit_code"])
 

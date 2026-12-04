@@ -128,3 +128,22 @@ def test_delete_profile_cascades_to_terms(conn, tmp_path):
     cur.close()
     for table in ("profile_skills", "profile_services", "profile_needs"):
         assert _scalar(conn, f"SELECT COUNT(*) FROM {table}") == 0
+
+
+def test_crash_between_batches_keeps_revision_in_step(conn, tmp_path):
+    base = _first_valid(_records())
+    records = [dict(base, company_id=f"CRASH{i}") for i in range(5)]
+
+    def crashing():
+        yield from records[:3]
+        raise RuntimeError("source died mid-import")
+
+    with pytest.raises(RuntimeError):
+        import_records(conn, "Platform A", crashing(), prepare_record,
+                       rejected_path=tmp_path / "rejected.jsonl", batch_size=2)
+    assert _scalar(conn, "SELECT COUNT(*) FROM profiles") == 2
+    assert _scalar(conn, "SELECT data_revision FROM ml_state") == 1
+
+    retry = _import(conn, records, tmp_path)
+    assert retry["skipped"] == 2 and retry["inserted"] == 3
+    assert _scalar(conn, "SELECT data_revision FROM ml_state") == 2

@@ -4,8 +4,10 @@ from pathlib import Path
 
 import pytest
 
+from connectors import connector_a
 from connectors import database_connection as dbc
 from connectors import sync as sync_module
+from connectors.repository import import_records
 from connectors.sync import LOCK_NAME, run_sync
 
 from tests.conftest import TEST_DB
@@ -111,3 +113,25 @@ def test_unknown_source_and_mode_are_rejected(conn):
     with pytest.raises(ValueError):
         run_sync(conn, "platform_a", "sometimes")
     assert "platform_a" in sync_module.SOURCES
+
+
+def test_crash_after_a_committed_batch_logs_what_was_saved(conn, monkeypatch):
+    def crashing_run(connection, path, mode):
+        def records():
+            for i in range(3):
+                yield {"company_id": f"CRASH{i}", "company_name": "Good Co",
+                       "last_modified": "2026-11-20T10:00:00Z"}
+            raise RuntimeError("source died mid-import")
+
+        return import_records(connection, "Platform A", records(),
+                              connector_a.prepare_record, mode=mode, batch_size=2)
+
+    monkeypatch.setitem(sync_module.SOURCES["platform_a"], "run", crashing_run)
+    result = run_sync(conn, "platform_a", "full")
+
+    assert result["status"] == "failed" and result["inserted"] == 2
+    log = _rows(conn, "SELECT * FROM sync_logs")[0]
+    assert (log["status"], log["inserted"]) == ("failed", 2)
+    assert "source died" in log["error_summary"]
+    assert "committed" in log["error_summary"]
+    assert _rows(conn, "SELECT data_revision FROM ml_state")[0]["data_revision"] == 1

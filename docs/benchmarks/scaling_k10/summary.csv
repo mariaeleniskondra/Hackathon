@@ -1,0 +1,4 @@
+experiment,vectors,queries,k,hash_tables,bucket_length,mean_recall_pct,min_recall_pct,exact_seconds,lsh_seconds,speedup,index_seconds
+A,100000,10,10,6,0.02,91,70,2.384,0.455,5.246,3.837
+B,100000,10,10,12,0.02,100,100,2.277,0.437,5.213,3.529
+C,1100000,20,10,12,0.02,100,100,8.947,0.533,16.78,7.601

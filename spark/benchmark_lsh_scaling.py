@@ -93,7 +93,10 @@ def generate_vectors(spark, count):
     return profiles
 
 
-def run_scaling_benchmark(spark, count):
+def run_scaling_benchmark(
+    spark, count, k=TOP_K, num_queries=NUM_QUERIES,
+    bucket_length=BUCKET_LENGTH, num_hash_tables=NUM_HASH_TABLES
+):
 
     print("\n===== DATASET GENERATION =====")
 
@@ -147,8 +150,8 @@ def run_scaling_benchmark(spark, count):
 
     model, indexed_profiles = build_lsh_index(
         profiles,
-        BUCKET_LENGTH,
-        NUM_HASH_TABLES
+        bucket_length,
+        num_hash_tables
     )
 
     indexed_profiles = indexed_profiles.cache()
@@ -162,8 +165,8 @@ def run_scaling_benchmark(spark, count):
     assert indexed_count == count
 
     print("Indexed vectors:", indexed_count)
-    print("Bucket length:", BUCKET_LENGTH)
-    print("Hash tables:", NUM_HASH_TABLES)
+    print("Bucket length:", bucket_length)
+    print("Hash tables:", num_hash_tables)
     print(f"Index build time: {index_time:.3f}s")
 
     # Select reproducible random queries
@@ -171,7 +174,7 @@ def run_scaling_benchmark(spark, count):
         RANDOM_SEED
     ).sample(
         range(1, count + 1),
-        NUM_QUERIES
+        num_queries
     )
 
     print("\nQuery IDs:", query_ids)
@@ -184,14 +187,14 @@ def run_scaling_benchmark(spark, count):
     find_exact_neighbors(
         indexed_profiles,
         warmup_id,
-        TOP_K
+        k
     ).collect()
 
     find_lsh_neighbors(
         model,
         indexed_profiles,
         warmup_id,
-        TOP_K
+        k
     ).collect()
 
     # Benchmark results
@@ -210,7 +213,7 @@ def run_scaling_benchmark(spark, count):
             return find_exact_neighbors(
                 indexed_profiles,
                 query_id,
-                TOP_K
+                k
             )
 
         def approximate_search():
@@ -219,7 +222,7 @@ def run_scaling_benchmark(spark, count):
                 model,
                 indexed_profiles,
                 query_id,
-                TOP_K
+                k
             )
 
         # Alternate execution order
@@ -262,8 +265,8 @@ def run_scaling_benchmark(spark, count):
         assert query_id not in exact_ids
         assert query_id not in lsh_ids
 
-        assert len(exact_ids) == TOP_K
-        assert len(lsh_ids) <= TOP_K
+        assert len(exact_ids) == k
+        assert len(lsh_ids) <= k
 
         assert len(set(exact_ids)) == len(exact_ids)
         assert len(set(lsh_ids)) == len(lsh_ids)
@@ -279,7 +282,7 @@ def run_scaling_benchmark(spark, count):
         print("Exact Top-K:", exact_ids)
         print("LSH Top-K:", lsh_ids)
 
-        print(f"Recall@{TOP_K}: {recall * 100:.2f}%")
+        print(f"Recall@{k}: {recall * 100:.2f}%")
 
         print(f"Exact time: {exact_time:.3f}s")
         print(f"LSH time: {lsh_time:.3f}s")
@@ -301,24 +304,24 @@ def run_scaling_benchmark(spark, count):
     print("Total vectors:", count)
     print("Indexed vectors:", indexed_count)
     print("Dimensions:", VECTOR_DIMENSIONS)
-    print("Number of queries:", NUM_QUERIES)
-    print("Top-K:", TOP_K)
+    print("Number of queries:", num_queries)
+    print("Top-K:", k)
 
-    print("Bucket length:", BUCKET_LENGTH)
-    print("Hash tables:", NUM_HASH_TABLES)
+    print("Bucket length:", bucket_length)
+    print("Hash tables:", num_hash_tables)
 
     print(
-        f"Average Recall@{TOP_K}: "
+        f"Average Recall@{k}: "
         f"{mean(recalls) * 100:.2f}%"
     )
 
     print(
-        f"Minimum Recall@{TOP_K}: "
+        f"Minimum Recall@{k}: "
         f"{min(recalls) * 100:.2f}%"
     )
 
     print(
-        f"Maximum Recall@{TOP_K}: "
+        f"Maximum Recall@{k}: "
         f"{max(recalls) * 100:.2f}%"
     )
 
@@ -350,10 +353,19 @@ def main():
         default=1000
     )
 
+    parser.add_argument("--k", type=int, default=TOP_K)
+    parser.add_argument("--queries", type=int, default=NUM_QUERIES)
+    parser.add_argument("--bucket-length", type=float, default=BUCKET_LENGTH)
+    parser.add_argument("--num-hash-tables", type=int, default=NUM_HASH_TABLES)
+
     args = parser.parse_args()
 
-    if args.count <= TOP_K:
-        parser.error("--count must be greater than Top-K")
+    if args.k <= 0 or args.count <= args.k:
+        parser.error("Require 0 < k < count")
+    if not 0 < args.queries <= args.count:
+        parser.error("Require 0 < queries <= count")
+    if args.bucket_length <= 0 or args.num_hash_tables <= 0:
+        parser.error("LSH parameters must be positive")
 
     spark = create_spark_session(
         "SmartHelixLSHScaling"
@@ -362,8 +374,10 @@ def main():
     try:
 
         run_scaling_benchmark(
-            spark,
-            args.count
+            spark, args.count, k=args.k,
+            num_queries=args.queries,
+            bucket_length=args.bucket_length,
+            num_hash_tables=args.num_hash_tables
         )
 
     finally:

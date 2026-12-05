@@ -51,8 +51,7 @@ services:
       DB_PASSWORD: ${DOCKER_DB_PASSWORD:?Missing database password}
       PYTHON_BIN: python3
       ML_PYTHON: python3
-      ML_AUTO_RUN: ${DEMO_ML_AUTO_RUN:-0}
-
+      ML_AUTO_RUN: ${ML_AUTO_RUN:-0} 
     depends_on:
       db:
         condition: service_healthy

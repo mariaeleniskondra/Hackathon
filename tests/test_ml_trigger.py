@@ -101,3 +101,24 @@ def test_the_sync_command_reports_the_started_run(monkeypatch, capsys):
         sync.main()
     assert stop.value.code == 0
     assert json.loads(capsys.readouterr().out)["ml_run"]["started"] is True
+
+
+def test_a_profile_change_starts_a_run():
+    start = Starter()
+    assert ml_trigger.trigger(start) == {"started": True, "log": "logs/ml/x.log"}
+    assert start.calls == 1
+
+
+def test_a_profile_change_starts_nothing_when_off(monkeypatch):
+    monkeypatch.setenv("ML_AUTO_RUN", "0")
+    start = Starter()
+    assert ml_trigger.trigger(start) is None
+    assert start.calls == 0
+
+
+def test_the_api_command_prints_json(monkeypatch, capsys):
+    """The API runs `python connectors/ml_trigger.py` and reads its JSON."""
+    monkeypatch.setattr(ml_trigger, "start_ml_run", lambda: LOG)
+    ml_trigger.main()
+    assert json.loads(capsys.readouterr().out) == {
+        "ml_run": {"started": True, "log": "logs/ml/x.log"}}

@@ -2,6 +2,7 @@ const service = require('../services/profiles.service');
 const { validateProfileInput, TYPES } = require('../services/profileValidation');
 const { cleanText, normalizeTermList } = require('../services/taxonomy');
 const { HttpError } = require('../middleware/errorHandler');
+const mlTrigger = require('../services/mlTrigger.service');
 
 const MAX_LIMIT = 100;
 
@@ -70,6 +71,7 @@ async function getOne(req, res, next) {
 async function create(req, res, next) {
   try {
     const profile = await service.createProfile(validatedBody(req));
+    mlTrigger.scheduleMlRun(`profile ${profile.id} created`);
     res.status(201).location(`/api/profiles/${profile.id}`).json(profile);
   } catch (err) {
     next(err);
@@ -79,7 +81,9 @@ async function create(req, res, next) {
 async function update(req, res, next) {
   try {
     const id = parseId(req);
-    res.json(await service.updateProfile(id, validatedBody(req)));
+    const profile = await service.updateProfile(id, validatedBody(req));
+    mlTrigger.scheduleMlRun(`profile ${id} updated`);
+    res.json(profile);
   } catch (err) {
     next(err);
   }
@@ -87,7 +91,9 @@ async function update(req, res, next) {
 
 async function remove(req, res, next) {
   try {
-    await service.deleteProfile(parseId(req));
+    const id = parseId(req);
+    await service.deleteProfile(id);
+    mlTrigger.scheduleMlRun(`profile ${id} deleted`);
     res.status(204).end();
   } catch (err) {
     next(err);

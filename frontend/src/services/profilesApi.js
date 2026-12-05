@@ -3,9 +3,10 @@
 const BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 export class ApiError extends Error {
-  constructor(status, message) {
+  constructor(status, message, body = null) {
     super(message);
     this.status = status;
+    this.body = body; // full response body, e.g. the result of a failed sync
   }
 }
 
@@ -14,6 +15,20 @@ export async function apiGet(path, { signal } = {}) {
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new ApiError(res.status, body.error || `Request failed (${res.status})`);
+  }
+  return body;
+}
+
+export async function apiPost(path, data, { signal } = {}) {
+  const res = await fetch(`${BASE_URL}/api${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+    signal,
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new ApiError(res.status, body.error || `Request failed (${res.status})`, body);
   }
   return body;
 }

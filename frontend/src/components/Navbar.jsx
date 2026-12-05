@@ -7,6 +7,7 @@ export default function Navbar() {
         <RouterLink to="/" className="brand">Smart Helix</RouterLink>
         <nav>
           <NavLink to="/" end>Search</NavLink>
+          <NavLink to="/sync">Sync</NavLink>
         </nav>
       </div>
     </header>

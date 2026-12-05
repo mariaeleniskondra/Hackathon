@@ -61,3 +61,24 @@ button.secondary { background: #e4e7eb; color: #1f2933; width: 100%; }
 .pager { flex-wrap: wrap; gap: 0.4rem; }
 button.page { background: #fff; color: #2457c5; border: 1px solid #cbd2d9; min-width: 2.4rem; }
 button.page.current { background: #2457c5; color: #fff; border-color: #2457c5; }
+
+/* Sync page */
+.section-title { font-size: 1.15rem; margin: 1.5rem 0 0.75rem; }
+.sync-card p { margin: 0.25rem 0; }
+.sync-actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.sync-message { margin-top: 0.75rem; padding: 0.5rem 0.75rem; border-radius: 6px; background: #f0f4f8; }
+.sync-message.success { background: #e3f9e5; }
+.sync-message.partial { background: #fff3c4; }
+.sync-message.failed { background: #ffe3e3; }
+.sync-message.busy { background: #e4e7eb; }
+.badge.status-success { background: #e3f9e5; }
+.badge.status-partial { background: #fff3c4; }
+.badge.status-failed { background: #ffe3e3; }
+.badge.status-running { background: #dceefb; }
+.history-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.filter.inline { flex-direction: row; align-items: center; gap: 0.5rem; margin: 1.5rem 0 0.75rem; }
+.table-wrap { overflow-x: auto; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.sync-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.sync-table th, .sync-table td { padding: 0.5rem 0.6rem; text-align: left; border-bottom: 1px solid #f0f4f8; white-space: nowrap; }
+.sync-table th { background: #f5f7fa; font-weight: 600; }
+.sync-table td.small { white-space: normal; min-width: 12rem; }

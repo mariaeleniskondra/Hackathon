@@ -1,0 +1,26 @@
+data_revision,selected_k,cluster_id,cluster_label,term_rank,term,profile_count,cluster_size,profile_share_pct
+2,5,0,Design,1,figma,157,182,86.263736
+2,5,0,Design,2,photoshop,153,182,84.065934
+2,5,0,Design,3,photography,77,182,42.307692
+2,5,0,Design,4,graphic design,69,182,37.912088
+2,5,0,Design,5,video editing,67,182,36.813187
+2,5,1,Technology,1,javascript,82,179,45.810056
+2,5,1,Technology,2,java,75,179,41.899441
+2,5,1,Technology,3,sql,72,179,40.223464
+2,5,1,Technology,4,python,69,179,38.547486
+2,5,1,Technology,5,react,68,179,37.988827
+2,5,2,Data & Analytics,1,machine learning,115,196,58.673469
+2,5,2,Data & Analytics,2,big data,107,196,54.591837
+2,5,2,Data & Analytics,3,data analysis,93,196,47.44898
+2,5,2,Data & Analytics,4,data visualization,93,196,47.44898
+2,5,2,Data & Analytics,5,analytics dashboard template,45,196,22.959184
+2,5,3,Business Services,1,human resources,48,189,25.396825
+2,5,3,Business Services,2,legal consulting,47,189,24.867725
+2,5,3,Business Services,3,project management,46,189,24.338624
+2,5,3,Business Services,4,financial planning,44,189,23.280423
+2,5,3,Business Services,5,sales,44,189,23.280423
+2,5,4,Marketing,1,advertising,52,203,25.615764
+2,5,4,Marketing,2,branding,52,203,25.615764
+2,5,4,Marketing,3,content marketing,52,203,25.615764
+2,5,4,Marketing,4,digital marketing,52,203,25.615764
+2,5,4,Marketing,5,market research,51,203,25.123153

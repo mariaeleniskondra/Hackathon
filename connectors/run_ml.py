@@ -53,6 +53,10 @@ PIPELINES = {
         "script": ROOT_DIR / "spark" / "run_matchmaking_pipeline.py",
         "state_table": "matchmaking_state",
     },
+    "clustering": {
+        "script": ROOT_DIR / "spark" / "run_clustering_pipeline.py",
+        "state_table": "clustering_state",
+    },
 }
 
 LOCK_NAME = "smart_helix_ml"

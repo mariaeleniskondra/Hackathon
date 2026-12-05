@@ -1,0 +1,4 @@
+data_revision,input_file,input_profiles,featured_profiles,eligible_profiles,excluded_profiles,assigned_profiles,coverage_pct,seed,distance_measure,silhouette_distance,k,status,silhouette_score,actual_clusters,training_cost,selected,weighted_purity,weighted_purity_pct,reason,feature_time_seconds,clustering_time_seconds,elapsed_before_export_seconds
+2,profiles_local.json,949,949,949,0,949,100.0,42,euclidean,squaredEuclidean,3,evaluated,0.20582501583833954,3,738.8046943887629,False,,,,6.458155,73.03849,92.784349
+2,profiles_local.json,949,949,949,0,949,100.0,42,euclidean,squaredEuclidean,5,evaluated,0.31319515499015654,5,635.4898767564074,True,1.0,100.0,,6.458155,73.03849,92.784349
+2,profiles_local.json,949,949,949,0,949,100.0,42,euclidean,squaredEuclidean,8,evaluated,0.26262799718096486,8,596.455802535585,False,,,,6.458155,73.03849,92.784349

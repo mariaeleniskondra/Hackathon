@@ -12,7 +12,8 @@ INIT_DB_NAME = "smart_helix_init_test"
 TABLES = {"sources", "profiles", "terms", "profile_skills", "profile_services",
           "profile_products", "profile_needs", "sync_logs", "ml_state",
           "similar_profiles", "similarity_state",
-          "potential_partners", "matchmaking_state"}
+          "potential_partners", "matchmaking_state",
+          "cluster_assignments", "clustering_state"}
 
 
 def test_statements_ignore_semicolons_in_strings_and_comments():
@@ -82,6 +83,8 @@ def test_creates_the_whole_database_under_the_given_name(admin):
     assert _one(admin, f"SELECT COUNT(*) FROM {INIT_DB_NAME}.sources") == 3
     assert _one(admin, f"SELECT COUNT(*) FROM {INIT_DB_NAME}.similarity_state") == 1
     assert _one(admin, f"SELECT COUNT(*) FROM {INIT_DB_NAME}.matchmaking_state") == 1
+    assert _one(admin, f"SELECT COUNT(*) FROM {INIT_DB_NAME}.clustering_state") == 1
+    assert _one(admin, f"SELECT COUNT(*) FROM {INIT_DB_NAME}.cluster_assignments") == 0
 
 
 def test_running_again_keeps_the_data(admin):

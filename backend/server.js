@@ -15,6 +15,7 @@ app.use('/api/filters', require('./routes/filters.routes')); // Ioanna
 app.use('/api', require('./routes/sources.routes')); // Marifylli
 app.use('/api/profiles', require('./routes/similarity.routes')); // Milena
 app.use('/api/profiles', require('./routes/partners.routes'));
+app.use('/api/profiles', require('./routes/cluster.routes'));
 
 app.use(notFound);
 app.use(errorHandler);

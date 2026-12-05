@@ -29,6 +29,7 @@ SQL_FILES = (
     "seed.sql",                 # sources, ml_state, terms
     "similarity_schema.sql",
     "matchmaking_schema.sql",
+    "clustering_schema.sql",
 )
 
 # One statement piece: quoted text and comments may contain ';'.

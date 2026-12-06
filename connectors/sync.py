@@ -9,11 +9,15 @@ Prints a JSON result and exits with:
   3  another sync is already running
 (argparse itself exits with 2 for an unknown source or mode)
 
-Only sources registered in SOURCES can run (allowlist). Connector B is
-registered here once connector_b.py exists.
+Only sources registered in SOURCES can run (allowlist).
+
+Input: --file reads that file. Without it, the source's REST API is used when
+PLATFORM_A_API_URL / PLATFORM_B_API_URL is set (see docs/mock_sources_api.md),
+otherwise the default dataset file.
 """
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -32,15 +36,29 @@ SOURCES = {
         "name": connector_a.SOURCE_NAME,
         "run": connector_a.run,
         "default_file": connector_a.DEFAULT_FILE,
+        "url_env": "PLATFORM_A_API_URL",
     },
     "platform_b": {
         "name": connector_b.SOURCE_NAME,
         "run": connector_b.run,
         "default_file": connector_b.DEFAULT_FILE,
+        "url_env": "PLATFORM_B_API_URL",
     },
 }
 
 LOCK_NAME = "smart_helix_sync"
+
+
+def resolve_input(source, path=None, environ=None):
+    """Where a source is read from: --file wins, then the source's REST API
+    (environment variable `url_env`, e.g. PLATFORM_A_API_URL), then the
+    default file. Returns {"path": ...} or {"url": ...}."""
+    if path:
+        return {"path": path}
+    url = (os.environ if environ is None else environ).get(source["url_env"], "").strip()
+    if url:
+        return {"url": url}
+    return {"path": source["default_file"]}
 EXIT_OK, EXIT_FAILED, EXIT_BUSY = 0, 1, 3
 
 
@@ -85,7 +103,11 @@ def run_sync(conn, source_key, mode, path=None):
 
         stats, error, saved = None, None, None
         try:
-            stats = source["run"](conn, path or source["default_file"], mode)
+            inp = resolve_input(source, path)
+            if "url" in inp:
+                stats = source["run"](conn, None, mode, url=inp["url"])
+            else:
+                stats = source["run"](conn, inp["path"], mode)
         except Exception as exc:  # whole import failed (file missing, DB down ...)
             saved = getattr(exc, "committed_stats", None)
             error = f"{type(exc).__name__}: {exc}"

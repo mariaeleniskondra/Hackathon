@@ -37,6 +37,7 @@ COPY backend/ ./backend/
 COPY connectors/ ./connectors/
 COPY spark/ ./spark/
 COPY datasets/ ./datasets/
+COPY mock_sources/ ./mock_sources/
 COPY database/ ./database/
 
 RUN mkdir -p /app/datasets/export /app/logs/ml

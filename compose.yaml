@@ -39,6 +39,31 @@ services:
       retries: 30
       start_period: 30s
 
+  mock-sources:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+    working_dir: /app
+
+    command: ["python3", "-m", "mock_sources.server", "--host", "0.0.0.0", "--port", "4000"]
+
+    environment:
+      MOCK_FAIL_EVERY: ${MOCK_FAIL_EVERY:-0}
+
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health', timeout=3)"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+    ports:
+      - "127.0.0.1:4000:4000"
+
   backend:
     build:
       context: .
@@ -58,6 +83,9 @@ services:
       PYTHON_BIN: python3
       ML_PYTHON: python3
       ML_AUTO_RUN: ${ML_AUTO_RUN:-0} 
+      # Empty = read the dataset files. Set both to use the mock source API.
+      PLATFORM_A_API_URL: ${PLATFORM_A_API_URL:-}
+      PLATFORM_B_API_URL: ${PLATFORM_B_API_URL:-}
     depends_on:
       db:
         condition: service_healthy

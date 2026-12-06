@@ -27,6 +27,7 @@ if str(ROOT_DIR) not in sys.path:  # allow `python connectors/connector_b.py`
 
 from connectors.normalizer import (  # noqa: E402
     clean_text, normalize_location, normalize_term_list, normalize_type)
+from connectors.http_source import fetch_records  # noqa: E402
 from connectors.repository import import_records  # noqa: E402
 
 SOURCE_NAME = "Platform B"
@@ -95,21 +96,26 @@ def load_records(path):
         return list(reader)
 
 
-def run(conn, path=DEFAULT_FILE, mode="incremental", rejected_path=None):
-    return import_records(conn, SOURCE_NAME, load_records(path), prepare_record,
+def run(conn, path=DEFAULT_FILE, mode="incremental", rejected_path=None,
+        url=None, since=None):
+    """Import from the source's REST API when `url` is given, else from the file."""
+    records = fetch_records(url, since=since) if url else load_records(path)
+    return import_records(conn, SOURCE_NAME, records, prepare_record,
                           mode=mode, rejected_path=rejected_path)
 
 
 def main():
     parser = argparse.ArgumentParser(description="Import Platform B data.")
     parser.add_argument("--file", default=str(DEFAULT_FILE))
+    parser.add_argument("--url", help="read the source's REST API instead of the file")
+    parser.add_argument("--updated-since", help="with --url: only records changed since this ISO 8601 time")
     parser.add_argument("--mode", choices=("full", "incremental"), default="full")
     args = parser.parse_args()
 
     from connectors.database_connection import get_connection
     conn = get_connection()
     try:
-        stats = run(conn, args.file, args.mode)
+        stats = run(conn, args.file, args.mode, url=args.url, since=args.updated_since)
     finally:
         conn.close()
     print(json.dumps(stats, indent=2))

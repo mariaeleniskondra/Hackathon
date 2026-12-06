@@ -8,6 +8,8 @@
 !spark/**
 !datasets/
 !datasets/**
+!mock_sources/
+!mock_sources/**
 !database/
 !database/**
 

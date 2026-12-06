@@ -129,6 +129,12 @@ def _export_snapshot(conn, out_path, wait_seconds):
 
 
 def _result(status, data_revision=None, pipelines=None, detail=None):
+    # A missing pipeline must not be reported as overall success.
+    statuses = {p["status"] for p in (pipelines or {}).values()}
+
+    if status in ("success", "up_to_date", "empty") and "unavailable" in statuses:
+        status = "partial" if statuses & {"success", "up_to_date"} else "unavailable"
+
     result = {"status": status, "data_revision": data_revision,
               "pipelines": pipelines or {},
               "exit_code": EXIT_CODES.get(status, EXIT_FAILED)}
@@ -203,7 +209,8 @@ def _update_common_revision(conn, pipelines):
     state tables, if all of them have one. Returns the stored value."""
     computed = [
         _computed_revision(conn, spec["state_table"])
-        if _table_exists(conn, spec["state_table"]) else None
+        if spec["script"].is_file()
+        and _table_exists(conn, spec["state_table"]) else None
         for spec in pipelines.values()
     ]
     if computed and None not in computed:

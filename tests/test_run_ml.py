@@ -38,3 +38,25 @@ def test_missing_python_is_a_failure(tmp_path, monkeypatch):
     monkeypatch.setenv("ML_PYTHON", str(tmp_path / "no-such-python"))
     code, detail = run_ml.run_script(_script(tmp_path, ""), tmp_path / "x.json")
     assert code == run_ml.EXIT_FAILED and "could not start" in detail
+
+
+@pytest.mark.parametrize("status, pipeline_statuses, expected, code", [
+    ("success", ["success", "unavailable"], "partial", 1),
+    ("up_to_date", ["up_to_date", "unavailable"], "partial", 1),
+    ("empty", ["unavailable"], "unavailable", 1),
+    ("success", ["success", "success"], "success", 0),
+    ("busy", ["busy", "unavailable"], "busy", 3),
+    ("up_to_date", ["up_to_date", "up_to_date"], "up_to_date", 0),
+])
+def test_overall_pipeline_availability(
+    status, pipeline_statuses, expected, code
+):
+    pipelines = {
+        str(i): {"status": value}
+        for i, value in enumerate(pipeline_statuses)
+    }
+
+    result = run_ml._result(status, pipelines=pipelines)
+
+    assert result["status"] == expected
+    assert result["exit_code"] == code

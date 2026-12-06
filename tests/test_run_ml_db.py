@@ -143,7 +143,7 @@ def test_missing_script_or_table_is_unavailable(conn, pipelines):
     pipelines["similarity"]["state_table"] = "no_such_state"
     runner = FakeRunner()
     result = run_ml.run_ml(conn, pipelines, runner)
-    assert runner.names == ["matchmaking"] and result["status"] == "success"
+    assert runner.names == ["matchmaking"] and result["status"] == "partial"
     assert _statuses(result)["similarity"] == "unavailable"
 
     pipelines["matchmaking"]["script"].unlink()
@@ -251,7 +251,8 @@ def test_common_revision_waits_for_a_pipeline_that_never_published(conn, pipelin
 def test_common_revision_waits_for_an_unavailable_pipeline(conn, pipelines):
     pipelines["matchmaking"]["state_table"] = "no_such_state"
     result = run_ml.run_ml(conn, pipelines, FakeRunner())
-    assert result["status"] == "success"
+    assert result["status"] == "partial"
+    assert result["exit_code"] == 1
     assert _common() == 0
 
 

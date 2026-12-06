@@ -27,8 +27,13 @@ services:
           MYSQL_PWD="$$MYSQL_PASSWORD"
           mysql --protocol=TCP -h 127.0.0.1
           -u "$$MYSQL_USER" "$$MYSQL_DATABASE"
-          -e "SELECT id FROM similarity_state WHERE id = 1"
-          >/dev/null
+          -N -B
+          -e "SELECT 1 FROM ml_state m
+          JOIN similarity_state s ON s.id = m.id
+          JOIN matchmaking_state p ON p.id = m.id
+          JOIN clustering_state c ON c.id = m.id
+          WHERE m.id = 1"
+          | grep -qx 1
       interval: 5s
       timeout: 5s
       retries: 30

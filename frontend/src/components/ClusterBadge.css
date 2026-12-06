@@ -4,27 +4,22 @@
   flex-wrap: wrap;
   gap: 0.4rem;
   padding: 0.35rem 0.6rem;
-  border: 1px solid #ded5ed;
+  border: 1px solid var(--line);
   border-radius: 0.6rem;
-  background: #faf8fd;
+  background: #f6f8fc;
   max-width: 100%;
 }
 
-.business-cluster__prefix {
-  color: #52606d;
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
 .business-cluster__label {
-  color: #553c9a;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-weight: 600;
   white-space: normal;
   overflow-wrap: anywhere;
 }
 
 .business-cluster__size {
-  color: #616e7c;
+  color: var(--muted);
   font-size: 0.78rem;
 }
 
@@ -35,7 +30,7 @@
 }
 
 .business-cluster__freshness--stale {
-  color: #8d6e00;
+  color: #715318;
 }
 
 .cluster-status {
@@ -44,20 +39,20 @@
   padding: 0.3rem 0.55rem;
   border-radius: 0.4rem;
   background: #f0f4f8;
-  color: #616e7c;
+  color: var(--muted);
   font-size: 0.78rem;
 }
 
 .cluster-status--loading {
-  color: #52606d;
+  color: var(--muted);
 }
 
 .cluster-status--error {
   background: #fff1f0;
-  color: #ba2525;
+  color: #962e2a;
 }
 
 .cluster-status--stale {
   background: #fff8df;
-  color: #8d6e00;
+  color: #715318;
 }

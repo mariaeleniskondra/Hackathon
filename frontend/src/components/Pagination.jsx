@@ -18,17 +18,18 @@ export default function Pagination({ page, totalPages, onPageChange }) {
   if (!totalPages || totalPages <= 1) return null;
 
   return (
-    <nav className="pager" aria-label="Pages">
+    <nav className="pager" aria-label="Pagination">
       <button disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
         Previous
       </button>
       {pageNumbers(page, totalPages).map((p) =>
         typeof p === 'string' ? (
-          <span key={p} className="muted">…</span>
+          <span key={p} className="muted" aria-hidden="true">…</span>
         ) : (
           <button
             key={p}
             className={p === page ? 'page current' : 'page'}
+            aria-label={`Page ${p}`}
             aria-current={p === page ? 'page' : undefined}
             onClick={() => onPageChange(p)}
           >

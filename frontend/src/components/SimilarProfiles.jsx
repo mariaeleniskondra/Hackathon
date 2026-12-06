@@ -18,18 +18,18 @@ export default function SimilarProfiles({ profileId }) {
     : [];
 
   return (
-    <div className="panel">
+    <section className="panel similarity-panel" aria-label="Similar profiles">
 
-      <h3>Similar profiles</h3>
+      <h2>Similar profiles</h2>
 
       {loading && (
-        <p className="muted">
+        <p className="state muted" role="status">
           Loading similar profiles...
         </p>
       )}
 
       {!loading && error && (
-        <p className="warning">
+        <p className="state error" role="alert">
           Similar profiles are currently unavailable.
         </p>
       )}
@@ -37,84 +37,57 @@ export default function SimilarProfiles({ profileId }) {
       {!loading && !error && data && (
         <>
           {data.computed === false ? (
-            <p className="muted">
+            <p className="state muted" role="status">
               Similarity has not been computed yet.
             </p>
           ) : (
             <>
               {data.stale && (
-                <p className="warning">
+                <p className="state warning" role="status">
                   Results may be out of date.
                   A new similarity calculation is required.
                 </p>
               )}
 
               {results.length === 0 && (
-                <p className="muted">
+                <p className="state muted" role="status">
                   No similar profiles found.
                 </p>
               )}
 
               {results.length > 0 && (
                 <>
-                  <p className="muted">
+                  <p className="muted recommendation-intro">
                     Top {results.length} similar profiles
                     based on TF-IDF and cosine similarity.
                   </p>
 
                   <ul className="ml-list">
+                    {results.map((r) => {
+                      const score = r.similarity_score * 100;
+                      const percentage = score.toFixed(1);
 
-                    {results.map((r) => (
-
-                      <li key={r.id}>
-
-                        <div style={{ flex: 1, minWidth: 0 }}>
-
-                          <RouterLink to={`/profiles/${r.id}`}>
-                            {r.rank_position}. {r.name}
-                          </RouterLink>
-
-                          <div className="muted">
-                            {[r.category, r.location]
-                              .filter(Boolean)
-                              .join(' · ')}
+                      return (
+                        <li key={r.id}>
+                          <div className="similarity-header">
+                            <RouterLink to={`/profiles/${r.id}`}>
+                              {r.rank_position}. {r.name}
+                            </RouterLink>
+                            <span className="score">{percentage}%</span>
                           </div>
-
-                          <div
-                            style={{
-                              height: '6px',
-                              backgroundColor: '#e5e7eb',
-                              borderRadius: '4px',
-                              marginTop: '8px',
-                              overflow: 'hidden'
-                            }}
-                          >
-                            <div
-                              style={{
-                                width: `${Math.min(
-                                  100,
-                                  Math.max(
-                                    0,
-                                    r.similarity_score * 100
-                                  )
-                                )}%`,
-                                height: '100%',
-                                backgroundColor: '#3b82f6',
-                                borderRadius: '4px'
-                              }}
-                            />
-                          </div>
-
-                        </div>
-
-                        <span className="score">
-                          {(r.similarity_score * 100).toFixed(1)}%
-                        </span>
-
-                      </li>
-
-                    ))}
-
+                          <p className="muted small">
+                            {[r.category, r.location].filter(Boolean).join(' · ')}
+                          </p>
+                          <meter
+                            className="score-bar"
+                            min={0}
+                            max={100}
+                            value={Math.min(100, Math.max(0, score))}
+                            aria-label={`Similarity to ${r.name}`}
+                          />
+                        </li>
+                      );
+                    })}
                   </ul>
                 </>
               )}
@@ -124,6 +97,6 @@ export default function SimilarProfiles({ profileId }) {
         </>
       )}
 
-    </div>
+    </section>
   );
 }

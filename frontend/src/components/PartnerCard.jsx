@@ -21,11 +21,11 @@ export default function PartnerCard({ partner }) {
             Rank #{partner.rank_position}
           </span>
 
-          <h4>
+          <h3>
             <RouterLink to={`/profiles/${partner.id}`}>
               {partner.name}
             </RouterLink>
-          </h4>
+          </h3>
 
           {metadata && (
             <p className="muted small">{metadata}</p>
@@ -33,7 +33,7 @@ export default function PartnerCard({ partner }) {
         </div>
 
         <div className="partner-score-block">
-          <span className="partner-score-value">
+          <span className="score partner-score-value">
             {score}%
           </span>
           <span className="muted small">Match score</span>
@@ -41,7 +41,7 @@ export default function PartnerCard({ partner }) {
       </div>
 
       <progress
-        className="partner-score-bar"
+        className="score-bar"
         value={score}
         max={100}
         aria-label={`Match score: ${score}%`}
@@ -49,7 +49,7 @@ export default function PartnerCard({ partner }) {
 
       {matchedSkills.length > 0 && (
         <div className="partner-skills">
-          <h5>Matched skills</h5>
+          <h4>Matched skills</h4>
 
           <ul className="chips">
             {matchedSkills.map((skill) => (
@@ -61,7 +61,7 @@ export default function PartnerCard({ partner }) {
 
       {partner.match_reason && (
         <div className="partner-reason">
-          <h5>Why this partner?</h5>
+          <h4>Why this partner?</h4>
           <p>{partner.match_reason}</p>
         </div>
       )}

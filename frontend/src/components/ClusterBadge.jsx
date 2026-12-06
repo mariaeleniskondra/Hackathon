@@ -90,10 +90,6 @@ export default function ClusterBadge({ profileId }) {
       aria-label="Business cluster"
       title={tooltip}
     >
-      <span className="business-cluster__prefix">
-        Business cluster:
-      </span>
-
       <span className="badge cluster business-cluster__label">
         {data.cluster_label}
       </span>

@@ -42,7 +42,7 @@ export default function PotentialPartners({ profileId }) {
       aria-busy={loading}
     >
       <div className="partners-panel-header">
-        <h3>Potential partners</h3>
+        <h2>Potential partners</h2>
 
         {!loading && !error && partners.length > 0 && (
           <span className="partners-count">
@@ -51,19 +51,19 @@ export default function PotentialPartners({ profileId }) {
         )}
       </div>
 
-      <p className="muted partners-intro">
+      <p className="muted recommendation-intro">
         Suggested collaborators based on complementary
         skills, services and business needs.
       </p>
 
       {loading && (
-        <p className="muted" role="status">
+        <p className="state muted" role="status">
           Loading partner suggestions...
         </p>
       )}
 
       {!loading && error && (
-        <p className="error" role="alert">
+        <p className="state error" role="alert">
           Unable to load partner suggestions.
           Please try again later.
         </p>
@@ -72,14 +72,14 @@ export default function PotentialPartners({ profileId }) {
       {!loading && !error && data && (
         <>
           {notComputed && (
-            <p className="muted" role="status">
+            <p className="state muted" role="status">
               Partner suggestions have not been
               computed yet.
             </p>
           )}
 
           {!notComputed && data.stale && (
-            <p className="warning partners-warning" role="status">
+            <p className="state warning" role="status">
               These suggestions may be out of date.
               Updated recommendations require a new
               matchmaking computation.
@@ -87,7 +87,7 @@ export default function PotentialPartners({ profileId }) {
           )}
 
           {!notComputed && partners.length === 0 && (
-            <p className="muted">
+            <p className="state muted" role="status">
               {data.stale
                 ? 'No stored partner suggestions are available.'
                 : 'No matching partners found.'}

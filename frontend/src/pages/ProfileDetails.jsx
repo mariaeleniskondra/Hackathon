@@ -1,14 +1,15 @@
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import { fetchProfile } from '../services/profilesApi.js';
 import useApi from '../services/useApi.js';
+import ProfileAvatar from '../components/ProfileAvatar.jsx';
 import ClusterBadge from '../components/ClusterBadge.jsx';
 import SimilarProfiles from '../components/SimilarProfiles.jsx';
 import PotentialPartners from '../components/PotentialPartners.jsx';
 
 function TermList({ title, items }) {
   return (
-    <div className="terms">
-      <h4>{title}</h4>
+    <div className="panel terms">
+      <h2>{title}</h2>
       {items && items.length > 0 ? (
         <ul className="chips">
           {items.map((t) => (
@@ -16,7 +17,7 @@ function TermList({ title, items }) {
           ))}
         </ul>
       ) : (
-        <p className="muted">None listed</p>
+        <p className="muted small">None listed</p>
       )}
     </div>
   );
@@ -35,14 +36,14 @@ export default function ProfileDetails() {
   const { id } = useParams();
   const { data: profile, loading, error } = useApi((signal) => fetchProfile(id, { signal }), [id]);
 
-  if (loading) return <p className="muted">Loading profile…</p>;
+  if (loading) return <p className="state muted" role="status">Loading profile…</p>;
   if (error) {
     return (
       <section>
-        <p className="error">
+        <p className="state error" role="alert">
           {error.status === 404 ? 'This profile does not exist.' : `Could not load profile: ${error.message}`}
         </p>
-        <RouterLink to="/">Back to search</RouterLink>
+        <RouterLink className="back-link" to="/">Back to profiles</RouterLink>
       </section>
     );
   }
@@ -51,14 +52,28 @@ export default function ProfileDetails() {
 
   return (
     <section className="details">
-      <RouterLink to="/">← Back to search</RouterLink>
-      <div className="details-header">
-        <h1>{profile.name}</h1>
-        <span className="badge">{profile.type}</span>
-        <ClusterBadge profileId={profile.id} />
+      <RouterLink className="back-link" to="/">← Back to profiles</RouterLink>
+      <div className="panel profile-overview">
+        <header className="profile-identity details-header">
+          <ProfileAvatar name={profile.name} />
+          <div className="details-identity">
+            <h1>{profile.name}</h1>
+            {(profile.category || profile.location) && (
+              <p className="details-metadata muted small">{[profile.category, profile.location].filter(Boolean).join(' · ')}</p>
+            )}
+          </div>
+          <div className="profile-badges">
+            <span className="badge">{profile.type}</span>
+            <span className="badge source">{profile.source}</span>
+          </div>
+        </header>
+        <p className="details-description">{profile.description || <em>No description</em>}</p>
+        {originalUrl && (
+          <a className="profile-link" href={originalUrl} target="_blank" rel="noopener noreferrer">
+            View original profile <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </div>
-      <p className="muted">{[profile.category, profile.location].filter(Boolean).join(' · ')}</p>
-      <p>{profile.description || <em>No description</em>}</p>
 
       <div className="terms-grid">
         <TermList title="Skills" items={profile.skills} />
@@ -67,17 +82,10 @@ export default function ProfileDetails() {
         <TermList title="Needs" items={profile.needs} />
       </div>
 
-      <p className="muted">
-        Source: <strong>{profile.source}</strong>
-        {originalUrl && (
-          <>
-            {' · '}
-            <a href={originalUrl} target="_blank" rel="noopener noreferrer">
-              View on original platform
-            </a>
-          </>
-        )}
-      </p>
+      <section className="panel cluster-panel" aria-labelledby="cluster-heading">
+        <h2 id="cluster-heading">Business cluster</h2>
+        <ClusterBadge profileId={profile.id} />
+      </section>
 
       <div className="ml-grid">
         <SimilarProfiles profileId={profile.id} />

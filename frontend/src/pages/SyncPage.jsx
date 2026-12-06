@@ -11,12 +11,12 @@ function formatTime(iso) {
 }
 
 function StatusBadge({ status }) {
-  if (!status) return <span className="badge">never</span>;
+  if (!status) return <span className="badge">Never synced</span>;
   return <span className={`badge status-${status}`}>{status}</span>;
 }
 
 function counters(r) {
-  return `${r.inserted} inserted, ${r.updated} updated, ${r.skipped} skipped, ${r.failed} failed`;
+  return `${r.inserted} inserted, ${r.updated} updated, ${r.skipped} skipped, ${r.failed} rejected`;
 }
 
 // Turns the answer of POST /api/sync/:source (or its error) into a message for the card.
@@ -45,34 +45,36 @@ function SourceCard({ source, running, onSync, message }) {
   const isRunningHere = running && running.key === source.key;
 
   return (
-    <div className="card sync-card">
+    <article className="card sync-card">
       <div className="card-header">
         <h3>{source.name}</h3>
-        <StatusBadge status={last && last.status} />
+        <StatusBadge status={isRunningHere ? 'running' : last?.status} />
       </div>
-      <p className="small muted">{source.profile_count} profiles</p>
-      <p className="small">
+      <p className="sync-count muted">
+        <strong>{source.profile_count.toLocaleString()}</strong> profiles
+      </p>
+      <p className="small sync-last">
         Last sync: {last ? `${formatTime(last.finished_at || last.started_at)} (${last.mode})` : 'never'}
       </p>
 
       {source.syncable ? (
         <div className="sync-actions">
-          <button disabled={!!running} onClick={() => onSync(source.key, 'full')}>Full</button>
-          <button disabled={!!running} onClick={() => onSync(source.key, 'incremental')}>Incremental</button>
+          <button disabled={!!running} onClick={() => onSync(source.key, 'full')}>Full Sync</button>
+          <button className="secondary" disabled={!!running} onClick={() => onSync(source.key, 'incremental')}>Incremental Sync</button>
         </div>
       ) : (
         <p className="small muted">This source cannot be synced from here.</p>
       )}
 
-      {isRunningHere && <p className="small">Running {running.mode} sync…</p>}
+      {isRunningHere && <p className="small" role="status">Running {running.mode} sync…</p>}
       {message && (
-        <div className={`sync-message ${message.kind}`}>
+        <div className={`sync-message ${message.kind}`} role="status">
           <p className="small">{message.text}</p>
           {message.detail && <p className="small muted">{message.detail}</p>}
           {message.ml && <p className="small">{message.ml}</p>}
         </div>
       )}
-    </div>
+    </article>
   );
 }
 
@@ -115,16 +117,22 @@ export default function SyncPage() {
 
   return (
     <section>
-      <h1>Data sync</h1>
-      <p className="muted small">
-        Full imports the whole source again; Incremental imports only what changed since the last sync.
-        If ML auto-run is on (ML_AUTO_RUN=1), similar profiles, partners and clusters update shortly after a sync.
-      </p>
+      <header className="page-heading">
+        <h1>Data synchronization</h1>
+        <p>Manage directory sources and review synchronization results.</p>
+      </header>
 
       <h2 className="section-title">Sources</h2>
-      {sources.loading && !sources.data && <p className="muted">Loading sources…</p>}
-      {sources.error && <p className="error">{sources.error.message}</p>}
-      <div className="grid">
+      <p className="sync-intro muted small">
+        Full sync reimports the entire source. Incremental sync imports changes since the last run.
+        When ML auto-run is enabled, recommendations and clusters update after a sync.
+      </p>
+      {sources.loading && !sources.data && <p className="state muted" role="status">Loading sources…</p>}
+      {sources.error && <p className="state error" role="alert">{sources.error.message}</p>}
+      {!sources.loading && !sources.error && sources.data && sourceList.length === 0 && (
+        <p className="state muted" role="status">No sources available.</p>
+      )}
+      <div className="grid source-grid">
         {sourceList.map((source) => (
           <SourceCard
             key={source.id}
@@ -136,55 +144,57 @@ export default function SyncPage() {
         ))}
       </div>
 
-      <div className="history-header">
-        <h2 className="section-title">History</h2>
-        <label className="filter inline">
-          Source
-          <select value={sourceFilter} onChange={(e) => changeFilter(e.target.value)}>
-            <option value="">All</option>
-            {syncable.map((s) => (
-              <option key={s.key} value={s.key}>{s.name}</option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      {logs.loading && <p className="muted">Loading history…</p>}
-      {logs.error && <p className="error">{logs.error.message}</p>}
-      {logs.data && logs.data.results.length === 0 && <p className="muted">No syncs yet.</p>}
-      {logs.data && logs.data.results.length > 0 && (
-        <div className="table-wrap">
-          <table className="sync-table">
-            <thead>
-              <tr>
-                <th>#</th><th>Source</th><th>Mode</th><th>Status</th>
-                <th>Inserted</th><th>Updated</th><th>Skipped</th><th>Failed</th>
-                <th>Started</th><th>Finished</th><th>Errors</th>
-              </tr>
-            </thead>
-            <tbody>
-              {logs.data.results.map((log) => (
-                <tr key={log.id}>
-                  <td>{log.id}</td>
-                  <td>{log.source}</td>
-                  <td>{log.mode}</td>
-                  <td><StatusBadge status={log.status} /></td>
-                  <td>{log.inserted}</td>
-                  <td>{log.updated}</td>
-                  <td>{log.skipped}</td>
-                  <td>{log.failed}</td>
-                  <td>{formatTime(log.started_at)}</td>
-                  <td>{formatTime(log.finished_at)}</td>
-                  <td className="small">{log.error_summary || ''}</td>
-                </tr>
+      <section className="panel history-panel" aria-labelledby="sync-history">
+        <div className="history-header">
+          <h2 id="sync-history" className="section-title">Sync history</h2>
+          <label className="filter inline">
+            Source
+            <select value={sourceFilter} onChange={(e) => changeFilter(e.target.value)}>
+              <option value="">All sources</option>
+              {syncable.map((s) => (
+                <option key={s.key} value={s.key}>{s.name}</option>
               ))}
-            </tbody>
-          </table>
+            </select>
+          </label>
         </div>
-      )}
-      {logs.data && (
-        <Pagination page={logs.data.page} totalPages={logs.data.totalPages} onPageChange={setPage} />
-      )}
+
+        {logs.loading && <p className="state muted" role="status">Loading history…</p>}
+        {logs.error && <p className="state error" role="alert">{logs.error.message}</p>}
+        {logs.data && logs.data.results.length === 0 && <p className="state muted" role="status">No syncs yet.</p>}
+        {logs.data && logs.data.results.length > 0 && (
+          <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="sync-history">
+            <table className="sync-table" aria-labelledby="sync-history">
+              <thead>
+                <tr>
+                  <th scope="col">#</th><th scope="col">Source</th><th scope="col">Mode</th><th scope="col">Status</th>
+                  <th scope="col" className="numeric">Inserted</th><th scope="col" className="numeric">Updated</th><th scope="col" className="numeric">Skipped</th><th scope="col" className="numeric">Rejected</th>
+                  <th scope="col">Started</th><th scope="col">Finished</th><th scope="col">Errors</th>
+                </tr>
+              </thead>
+              <tbody>
+                {logs.data.results.map((log) => (
+                  <tr key={log.id}>
+                    <td>{log.id}</td>
+                    <td>{log.source}</td>
+                    <td>{log.mode}</td>
+                    <td><StatusBadge status={log.status} /></td>
+                    <td className="numeric">{log.inserted}</td>
+                    <td className="numeric">{log.updated}</td>
+                    <td className="numeric">{log.skipped}</td>
+                    <td className={log.failed > 0 ? 'numeric error' : 'numeric'}>{log.failed}</td>
+                    <td>{formatTime(log.started_at)}</td>
+                    <td>{formatTime(log.finished_at)}</td>
+                    <td className="small">{log.error_summary || ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {logs.data && (
+          <Pagination page={logs.data.page} totalPages={logs.data.totalPages} onPageChange={setPage} />
+        )}
+      </section>
     </section>
   );
 }

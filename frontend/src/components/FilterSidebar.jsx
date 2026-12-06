@@ -24,31 +24,36 @@ function Dropdown({ name, label, value, choices, onChange }) {
       <span>{label}</span>
       {createElement(
         'select',
-        { name, value, onChange: (e) => onChange(name, e.target.value) },
+        { name, value, 'aria-describedby': 'filter-counts', onChange: (e) => onChange(name, e.target.value) },
         optionList
       )}
     </label>
   );
 }
 
-export default function FilterSidebar({ options, values, onChange, onClear }) {
+export default function FilterSidebar({ options, error, values, onChange, onClear }) {
   const anyActive = FILTERS.some((f) => values[f.name]);
 
   return (
     <aside className="filters">
       <h2>Filters</h2>
-      {!options && <p className="muted small">Loading filters…</p>}
-      {options &&
-        FILTERS.map((f) => (
-          <Dropdown
-            key={f.name}
-            name={f.name}
-            label={f.label}
-            value={values[f.name] || ''}
-            choices={options[f.optionsKey] || []}
-            onChange={onChange}
-          />
-        ))}
+      {error && <p className="state error" role="alert">Could not load filters.</p>}
+      {!options && !error && <p className="state muted" role="status">Loading filters…</p>}
+      {options && <p className="filter-note muted small" id="filter-counts">Option counts are directory-wide.</p>}
+      {options && (
+        <div className="filter-fields">
+          {FILTERS.map((f) => (
+            <Dropdown
+              key={f.name}
+              name={f.name}
+              label={f.label}
+              value={values[f.name] || ''}
+              choices={options[f.optionsKey] || []}
+              onChange={onChange}
+            />
+          ))}
+        </div>
+      )}
       {anyActive && (
         <button type="button" className="secondary" onClick={onClear}>
           Clear filters

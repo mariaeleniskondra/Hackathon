@@ -10,6 +10,25 @@ import useApi from '../services/useApi.js';
 const PAGE_SIZE = 12;
 const FILTER_NAMES = ['type', 'category', 'location', 'skill', 'source'];
 
+function ProfileOverview({ sources }) {
+  const total = sources.reduce((sum, source) => sum + source.count, 0);
+
+  return (
+    <dl className="overview-grid" aria-label="Directory-wide profile counts">
+      <div className="overview-card overview-total">
+        <dt>Total profiles</dt>
+        <dd>{total.toLocaleString()}</dd>
+      </div>
+      {sources.map((source) => (
+        <div className="overview-card" key={source.value}>
+          <dt>{source.value}</dt>
+          <dd>{source.count.toLocaleString()}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 // The search, the filters and the page all live in the URL, e.g.
 //   /?search=python&location=Patras&page=2
 // so a search can be bookmarked or shared, and the Back button works.
@@ -56,14 +75,21 @@ export default function Home() {
 
   return (
     <section>
-      <h1>Find businesses and professionals</h1>
+      <header className="page-heading">
+        <h1>Explore profiles</h1>
+        <p>Discover businesses and professionals and find potential collaborators.</p>
+      </header>
+      {filterOptions?.sources && <ProfileOverview sources={filterOptions.sources} />}
       <SearchBar value={search} onSearch={onSearch} />
 
       <div className="search-layout">
-        <div>
-          <FilterSidebar options={filterOptions} values={filters} onChange={updateParam} onClear={clearFilters} />
-          {filterError && <p className="error small">Could not load filters.</p>}
-        </div>
+        <FilterSidebar
+          options={filterOptions}
+          error={filterError}
+          values={filters}
+          onChange={updateParam}
+          onClear={clearFilters}
+        />
 
         <div>
           <ProfileList data={data} loading={loading} error={error} search={search} />

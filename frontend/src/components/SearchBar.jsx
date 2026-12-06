@@ -20,7 +20,11 @@ export default function SearchBar({ value, onSearch, delay = 300 }) {
   }, [text, value, onSearch, delay]);
 
   return (
-    <div className="search-form">
+    <div className="search-form" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="5.5" />
+        <path d="m15 15 4 4" />
+      </svg>
       {createElement('input', {
         type: 'search',
         placeholder: 'Search by name, keyword, skill or service',
@@ -29,7 +33,7 @@ export default function SearchBar({ value, onSearch, delay = 300 }) {
         'aria-label': 'Search profiles',
       })}
       {text && (
-        <button type="button" onClick={() => setText('')}>
+        <button type="button" className="secondary" aria-label="Clear search" onClick={() => setText('')}>
           Clear
         </button>
       )}
